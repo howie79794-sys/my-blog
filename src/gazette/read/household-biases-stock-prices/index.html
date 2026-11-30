@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Noise Traders Matter! How Household Biases Show Up in Stock Prices · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="dropcap">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">Noise Traders Matter! How Household Biases Show Up in Stock Prices</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/household-biases-stock-prices/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-11-30 · 1566 words</span>
+    </div>
+    <div class="body">
+Why This Matters to You
+
+
+
+<p class="wp-block-paragraph">Here’s the skeptic’s argument about household biases. The investors most likely to make behavioral mistakes are households. Households are a small part of the stock market. So their mistakes can’t matter much for prices.</p>
+
+
+
+<p class="wp-block-paragraph">Slam dunk, right?</p>
+
+
+
+<p class="wp-block-paragraph">Not so fast. Five academics test this idea in Norway, where researchers can see who owns every listed stock.</p>
+
+
+
+<p class="wp-block-paragraph">Their verdict: households, and biased households in particular, are “far from price-irrelevant noise.”</p>
+
+
+
+<p class="wp-block-paragraph">Key points:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Small owners, big footprint.</strong> Households own about 18% of Norway’s stock market. In the authors’ preferred breakdown, they account for 33.4% of the model-implied variation in price changes across stocks when every stock counts equally (22.0% when bigger companies count more).</li>
+
+
+
+<li><strong>The most biased households do much of the work.</strong> In a hypothetical test, the most biased households account for most of the household effect for three of four measured behaviors. And “household” doesn’t mean small: among stockholding households, the 10% with the largest stock holdings own most household stock.</li>
+
+
+
+<li><strong>The 130-basis-point headline is a “what if.”</strong> Move 20% of household money from the most biased to the least biased households, and the model says well-known return gaps between stocks shrink by 1.30 percentage points a year, about 27% of their average size. It’s not a backtest.</li>
+</ul>
+
+
+
+The Most Important Chart
+
+
+
+<figure class="wp-block-image size-full"><img src="https://alphaarchitect.com/wp-content/uploads/2026/11/household-biases-blog-1200x630-1.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">Two definitions first.</p>
+
+
+
+<p class="wp-block-paragraph">An <strong>anomaly</strong> is a pattern in which one group of stocks has historically beaten another, in a way standard risk models don’t explain. Cheap stocks beating expensive stocks is a classic example. The <strong>anomaly spread</strong> is the gap in returns between the two groups.</p>
+
+
+
+<p class="wp-block-paragraph">A <strong>basis point</strong> is one-hundredth of a percentage point. So 130 basis points is 1.30 percentage points.</p>
+
+
+
+<p class="wp-block-paragraph">The chart answers one question. Within each wealth bracket, move 20% of household money from the most biased households to the least biased ones. How much do these return gaps shrink in the model?</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tr><th><strong>Measured behavior</strong></th><th class="has-text-align-right" data-align="right"><strong>Shrinkage in return gaps (basis points a year)</strong></th></tr><tr><td>Lottery preference</td><td class="has-text-align-right" data-align="right">325</td></tr><tr><td>Overconfidence (trading a lot)</td><td class="has-text-align-right" data-align="right">73</td></tr><tr><td>Disposition effect (selling winners, holding losers)</td><td class="has-text-align-right" data-align="right">70</td></tr><tr><td>Extrapolation (chasing recent winners)</td><td class="has-text-align-right" data-align="right">54</td></tr><tr><td><strong>Average of the four</strong></td><td class="has-text-align-right" data-align="right"><strong>130.5</strong></td></tr></table></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Source: Table 10. Model estimates for Norway, February 2007 to December 2016, with every stock in a portfolio weighted equally. The average gives each behavior a one-quarter weight, however many anomalies each covers, so lottery preference pulls it up. The chart’s whiskers show an approximate 95% range. For the disposition effect and extrapolation, that range includes zero.</em></p>
+
+
+
+<p class="wp-block-paragraph">The results are hypothetical results and are NOT an indicator of future results and do NOT represent returns that any investor actually attained. Indexes are unmanaged and do not reflect management or trading fees, and one cannot invest directly in an index.</p>
+
+
+
+<p class="wp-block-paragraph">The authors round that average to 130 basis points. That’s 27% of the average gap these anomalies actually delivered.</p>
+
+
+
+<p class="wp-block-paragraph">Lottery preference is the standout. These households tilt toward volatile, lottery-like stocks. We’ve written before about <a href="https://alphaarchitect.com/lottery-preferences-and-anomalies/" target="_blank" rel="noopener">how lottery preferences relate to factor investing</a>. In this model, that tilt contributes the most by far.</p>
+
+
+
+Key Evidence
+
+
+
+<p class="wp-block-paragraph">The ownership data run from January 2007 through April 2020. The stock universe averages about 120 stocks a month.</p>
+
+
+
+<p class="wp-block-paragraph">The authors can’t see biases directly. They measure four behaviors that past research links to biases:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Overconfidence:</strong> trading a lot.</li>
+
+
+
+<li><strong>Lottery preference:</strong> tilting toward volatile, lottery-like stocks.</li>
+
+
+
+<li><strong>Disposition effect:</strong> selling winners while hanging on to losers.</li>
+
+
+
+<li><strong>Extrapolation:</strong> moving money toward recent winners.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Households are compared with others in the same wealth bracket, so “biased” doesn’t just mean “rich” or “poor.” The authors are upfront that these are measured behaviors, not the biases themselves.</p>
+
+
+
+<p class="wp-block-paragraph">Then they build what academics call a demand system. Let’s translate that into English: estimate how each investor group’s holdings respond when prices change, then ask what prices would have to be if money moved around.</p>
+
+
+
+<h3 id="h-18-of-ownership-about-one-third-of-price-change-variation" class="wp-block-heading">18% of ownership, about one-third of price-change variation</h3>
+
+
+
+<p class="wp-block-paragraph">Every month, some stocks rise more than others. Using the model, the authors ask how much of that variation in price changes across stocks traces back to each investor group, over February 2007 to March 2020.</p>
+
+
+
+<p class="wp-block-paragraph">Under their preferred method, households explain 33.4% when every stock counts equally and 22.0% when bigger companies count more. That’s about 1.9 times and 1.2 times their ownership share. A second method puts the bigger-companies figure at 18.5%, roughly their ownership share. Institutions explain <em>less</em> than their ownership share.</p>
+
+
+
+<p class="wp-block-paragraph">One wrinkle: “household” here isn’t a small brokerage account. Among stockholding households, the 10% with the largest stock holdings own 89.4% of household stock.</p>
+
+
+
+<h3 id="h-most-biased-households-most-of-the-effect-in-three-of-four-measures" class="wp-block-heading">Most biased households: most of the effect in three of four measures</h3>
+
+
+
+<p class="wp-block-paragraph">The authors run a hypothetical shock through each group of households. The most biased group is the top third on trading and the top two-fifths on the other three behaviors.</p>
+
+
+
+<p class="wp-block-paragraph">When every stock counts equally, that group accounts for most of the household effect for three of the four behaviors (overconfidence 69.9%, lottery preference 89.8%, disposition effect 61.2%; extrapolation 46.7%). When bigger companies count more, it’s two of four. The authors’ scaled comparison, which adjusts for how much money each group holds, also finds the most biased groups matter more than their money alone would suggest, though that comparison mixes the hypothetical test with historical data.</p>
+
+
+
+<h3 id="h-16-of-18-predictions-point-the-expected-way" class="wp-block-heading">16 of 18 predictions point the expected way</h3>
+
+
+
+<p class="wp-block-paragraph">Past research makes specific predictions. One example: a classic theory says overconfident investors overpay for glamour stocks (popular, expensive ones), which would help explain the value premium: cheap stocks beating expensive ones. The authors test 18 such predictions. Sixteen point in the expected direction. Ten pass a stricter test that accounts for running many tests at once.</p>
+
+
+
+<h3 id="h-the-placebo-test-10-4-basis-points-overall" class="wp-block-heading">The placebo test: −10.4 basis points overall</h3>
+
+
+
+<p class="wp-block-paragraph">A good check: run the same calculation on anomalies the theories <em>don’t</em> tie to each behavior. The overall answer is −10.4 basis points a year, statistically indistinguishable from zero. It isn’t flat everywhere: extrapolation alone comes in at −50.9 basis points, though that doesn’t survive the adjustment for running many tests.</p>
+
+
+
+<h3 id="h-four-caveats-before-you-tweet-it" class="wp-block-heading">Four caveats before you tweet it</h3>
+
+
+
+<p class="wp-block-paragraph"><strong>The results come from a model.</strong> The authors simulate a shift in Norwegian household stock holdings. All four estimated effects on anomaly spreads stay positive when the authors vary assumptions about how price changes affect expected returns and how investors respond to risk. The extrapolation estimate turns negative under a different assumption about how investors substitute between stocks. Lottery preference remains the largest estimated contributor across these checks. In a separate exercise using data through 2016, households account for roughly 21% to 36% of the model-implied variation in price changes across stocks when each stock gets equal weight.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Every stock counts equally.</strong> The anomaly portfolios give every stock the same weight. The authors argue that weighting by company size in Norway can put most of a portfolio in a few large firms. As a benchmark, U.S. versions of these anomalies earned 3.61% a year with equal weights versus 1.76% weighted by (capped) company size, February 2007 to December 2016. The paper doesn’t report a size-weighted version of the 130-basis-point exercise. Many investors hold portfolios weighted by company size, so the result may not map cleanly onto what they own.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>It’s one small market.</strong> About 120 stocks, and an anomaly window that ends in 2016. Great data, but not the U.S.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>It’s households only.</strong> Institutions aren’t sorted by bias. The authors note that if institutions behave the same way, the economy-wide effect could be larger.</p>
+
+
+
+How to Explain This to Clients
+
+
+
+<p class="wp-block-paragraph">Ask which behavioral mistakes your investment process is designed to prevent.</p>
+
+
+
+<p class="wp-block-paragraph">Some of the extra returns systematic investors earn may exist because other investors make predictable mistakes, like trading too much or chasing lottery tickets. A new study from Norway suggests those mistakes leave a measurable mark on stock prices, at least in the authors’ model. It adds evidence to one side of an old debate: whether these extra returns are pay for taking risk or come from other people’s mistakes. It doesn’t settle that debate, and it isn’t a trading signal.</p>
+
+
+
+<p class="wp-block-paragraph">The practical lesson is older than this paper. If a premium is behavioral, someone is on the other side of it. Our job is to make sure it isn’t us.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bottom line:</strong> Households look small on an ownership chart and bigger in prices, but the 130-basis-point headline is a model estimate from one market, not a promise.</p>
+
+
+
+The Paper
+
+
+
+<p class="wp-block-paragraph">Carter Davis, Samuli Knüpfer, Jens Soerlie Kvaerner, Bahar Sen-Dogan and Petra Vokata, “Do Household Biases Matter for Asset Prices?” Working paper, draft dated November 12, 2026. On the program of the NBER Behavioral Finance meeting, November 13, 2026.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Status:</strong> Working paper; not peer-reviewed.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://conference.nber.org/agenda/simple_printable?conf_id=BFf26" target="_blank" rel="noopener">Meeting program</a> · <a href="https://conference.nber.org/conf_papers/f250894.pdf" target="_blank" rel="noopener">Open PDF</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Abstract</strong> (the authors’ words):</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">We apply a demand system to complete ownership records for Norwegian stocks to quantify the importance of household biases for asset prices. Households own less than one-fifth of the market but account for up to one-third of cross-sectional return variance. Biased households—those scoring high on empirical measures of behavioral biases—account for most of this variance. Debiasing households by relocating 20% of their wealth from the most- to the least-biased households compresses anomaly spreads by 130 basis points a year, or 27% of the anomaly spread, on average. Household biases therefore matter for both price variation and expected returns in equilibrium.</p>
+</blockquote>
+<p><a href="https://alphaarchitect.com/household-biases-stock-prices/" target="_blank" rel="noopener">Noise Traders Matter! How Household Biases Show Up in Stock Prices</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/household-biases-stock-prices/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
