@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Identifying “Excess Structural Capacity” without Most Relevant Data · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>宏观 · 能源计量</div>
+    <h1 class="title">Identifying “Excess Structural Capacity” without Most Relevant Data</h1>
+    <div class="byline">
+      <span class="author">门齐·钦</span><span class="dot">◆</span>
+      <span class="src"><a href="https://econbrowser.com/archives/2026/11/identifying-excess-structural-capacity-without-relevant-data" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-11-30 · 1388 words</span>
+    </div>
+    <div class="body"><p>From page 32 of <a href="https://ustr.gov/sites/default/files/files/Press/Releases/2026/USTR%20Report%20in%20Section%20301%20Investigation%20of%20Structural%20Excess%20Capacity%20and%20Production%20in%20the%20EU.pdf" target="_blank" rel="noopener">USTR’s report on EU</a>.</p>
+
+<blockquote><p>For the purposes of this investigation, USTR therefore considers structural excess capacity and production to be the following: capacity or production in an economy that is persistently in excess of the amount that would exist under market-oriented conditions and is created, sustained, or contributed to by government policies or interventions.96 Where this Report refers to “overcapacity” or “excess capacity,” it incorporates by reference this definition of structural excess capacity and production.</p></blockquote>
+<p>See pages 27 to 32 for USTR’s discussion of the economic underpinnings for “structural excess capacity”. On pages 28-29:</p>
+<blockquote><p>In 2010, Bruce Blonigen and Wesley Wilson coined the term “structural excess capacity” to distinguish capacity attributable to government subsidization from the cyclical excess capacity that arises in the ordinary operation of markets. Structural excess capacity, as they used the term, referred to the portion of capacity or production attributable to government subsidization rather than to the business cycle. That basic distinction, between excess capacity driven by government intervention and excess capacity arising from ordinary market forces, has remained central to analysis of the subject.</p>
+<p>This analytical distinction can be further illustrated in this way: cyclical excess capacity is a normal feature of market economies that self-corrects through investment, pricing, and exit decisions by firms responding to demand signals. Structural excess capacity, by contrast, persists because government policies and interventions insulate the affected sectors from the market forces that would otherwise trigger correction.</p>
+<p>Since then, a substantial body of subsequent microeconomic research, often examining Chinese manufacturing, has documented how such overcapacity arises and why it persists. Economists have found that “selective industrial policy” is an “underlying cause of overcapacity in China” as it has expanded capacity beyond the levels that markets would support, leading to low capacity utilization rates. …</p></blockquote>
+<p><a href="https://www.sciencedirect.com/science/article/pii/S0022199609001317" target="_blank" rel="noopener">Blonigen and Wilson (2010)</a>:</p>
+<blockquote><p>We now consider how foreign government subsidization affects the foreign firm’s choices and market outcomes in this model. We assume foreign government subsidization comes in the form of capacity subsidization and specifically model such a subsidy (sN0) as entering the capacity cost term in the following manner: (η0−s)K+η1K2. This simple set-up illustrates that subsidies directly reduce capacity costs. The resulting objective functions and equilibrium solutions are the same as above after substituting η0−s for η0. It is straightforward then to<br />
+showthat capacity is increasing in the level of the subsidy. If the subsidy is large enough such that PUS−c−(η0−s) > 0 then the original capacity decision results in planned exports (sales to the US). This is depicted in Fig. 3, where the subsidization drives the capacity choice out to Ks⁎<br />
+(from a non-subsidized capacity of KNS⁎), such that exports to the U.S. will occur even when realized foreign demand equals expected demand. In this case, the firm would export the production represented by the distance between E and F for a realized foreign demand equal to the expected demand (MRExpected schedule). This is what we term a structural excess capacity effect on U.S. exports from this foreign market.</p></blockquote>
+<p>I show the graph, where P* stands in for any competitor in the third market.</p>
+<p><a href="https://econbrowser.com/wp-content/uploads/2026/11/blonigen_excesscapacity_fig3mc.png" target="_blank" rel="noopener"><img src="https://econbrowser.com/wp-content/uploads/2026/11/blonigen_excesscapacity_fig3mc.png" referrerpolicy="no-referrer" loading="lazy" alt=""></a></p>
+<p>Excess structural capacity shows up as the export that occur distance E to F. Now, think about what literally causes the excess capacity: Ks* > Kns*. It’s a subsidy that reduces the marginal cost of production below the market determined.</p>
+<p>Now consider USTR’s indicia of sectoral excess capacity, from the <a href="https://ustr.gov/sites/default/files/files/Press/Releases/2026/USTR%20Report%20in%20Section%20301%20Investigation%20of%20Structural%20Excess%20Capacity%20and%20Production%20in%20the%20EU.pdf" target="_blank" rel="noopener">USTR report on the EU</a>:</p>
+<blockquote><p>b. Sector-Level Indicia of Distortions</p>
+<p>This Report also analyzes sector-level indicia—labor share of manufacturing value added, industrial capacity utilization rates, and the presence of unprofitable or loss-making firms—to help identify where distortions at the sector level may exist and structural excess capacity and production in one or more sectors may be occurring. Sectoral distortions, associated with structural excess capacity and production, are often the result of cumulative actions over time, and distortions in specific sectors can impact sectors not subject to formal government policy interventions due to the interconnected nature of manufacturing ecosystems. Therefore, distortions at the sectoral level may interact to influence economy-wide outcomes—just as economy-wide distortions may serve to amplify or sustain distortions within a set of sectors.</p>
+<p>i. Labor Share of Manufacturing Value-Added</p>
+<p>The labor share of manufacturing value-added can be obtained by dividing total compensation paid to workers in manufacturing by value-added for the manufacturing sector.117 A lower labor share of manufacturing value-added relative to relevant benchmarks may indicate the presence of distortions that impede the ability of workers in that economy to effectively bargain for compensation that is commensurate with their contributions to economic production. This can be the result of government policies, including policies that restrict workers’ ability to exercise internationally recognized labor rights, inadequate safety nets or other measures to limit individual worker bargaining power, or lax enforcement of labor protections, that operate to transfer value from labor to production at the sectoral or economy-wide level. The resulting artificial labor cost advantages accrue to domestic producers, enhancing their competitiveness domestically and in export markets at the direct expense of workers. Such artificially low labor costs may support enhanced capacity or increased production relative to what would be expected under market-oriented conditions.</p>
+<p>ii. Industrial Capacity Utilization Rates</p>
+<p>Broadly, capacity utilization rates measure the intensity with which a national economy, sector, or firm makes use of its resources.118 The metric compares actual output to the maximum level of output that a plant can sustain with a realistic work schedule (including normal downtime), assuming that inputs sufficient to operate the capital are available.119 Throughout a typical business cycle, capacity utilization rates can fluctuate according to domestic or global demand, along with other market-based variables. While a number of market-based considerations can influence capacity decisions at the firm-level, utilization rates that are consistently below peer averages (or historical averages within an economy) may indicate that market mechanisms are not functioning appropriately. This may be the result of government policies and practices creating distortions associated with structural excess capacity and production.</p>
+<p>iii. The presence of unprofitable or loss-making firms</p>
+<p>Unprofitable or loss-making firms—also referred to as “zombie” firms in economic literature—are firms that manage to survive only as a result of significant government financial support or by taking on increasingly high levels of debt, and would not otherwise be economically viable under market-oriented conditions. The persistent presence or expansion of zombie firms in an economy sustains production and depresses prices at levels that market outcomes would not otherwise support.120 Because zombie firms continue to produce output that competitive market discipline would have eliminated through firm exit, they contribute directly to the surplus production that must be absorbed by domestic or export markets. When the domestic economy cannot absorb this excess production, either because of the same policies that sustain the zombie firms or because of broader income-transfer dynamics, the surplus flows to export markets, including the United States, where it displaces competitive production. The persistent presence or expansion of zombie firms, alongside rising investment and production in the manufacturing sector of an economy, is therefore an indicator of policies that create, sustain, or contribute to structural excess capacity and production.121</p>
+<p>…</p></blockquote>
+<p>So, a sectoral trade surplus might be a result of such structural excess capacity, but (just thinking about it informally), it might be the result of comparative advantage. Really, what one would like to know about is the quantity s (subsidy) per unit, and the impact on the marginal cost. The USTR’s reports don’t rely on observing this (well, I’m not sure, but it doesn’t seem to be a number recounted a lot of times, in the hundreds of pages in all the reports).</p>
+<p>Also, it’s pretty clear to me that capacity utilization rates are not particularly useful, <em>as reported.</em> Capacity utilization rates refer to observed capital stock (which when subsidization is in effect is Ks*), and could be equal to or different that what would occur in a undistorted situation, depending on the shapes of all the curves, and realizations of demand.</p>
+<p>For interest, here is the US sectoral trade balance for civilian aircraft.</p>
+<p><a href="https://econbrowser.com/wp-content/uploads/2026/11/aircraft_tradebalance.png" target="_blank" rel="noopener"><img src="https://econbrowser.com/wp-content/uploads/2026/11/aircraft_tradebalance.png" referrerpolicy="no-referrer" loading="lazy" alt=""></a></p>
+<p><em><strong>Figure 1:</strong> Balance in real exports and imports of nondefense aircraft, in bn.Ch.2017$ SAAR (blue). Data up to 2006 interpolated using index. Source: BEA, 2026Q3 2nd release. </em></p>
+<p>Comparative advantage, cost advantage in a monopolistic competitive sector, or subsidized cost advantage (e.g., for <a href="https://www.intereconomics.eu/contents/year/2011/number/3/article/the-wto-panel-report-on-boeing-subsidies-a-critical-assessment.html" target="_blank" rel="noopener">Boeing</a> via DoD, FSC, etc.)?</p>
+<blockquote>
+</blockquote>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://econbrowser.com/archives/2026/11/identifying-excess-structural-capacity-without-relevant-data" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
