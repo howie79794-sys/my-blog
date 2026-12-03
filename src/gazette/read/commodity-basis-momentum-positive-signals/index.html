@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Basis Momentum: What Trend Followers Can Learn From a Mostly One-Sided Commodity Signal · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">Basis Momentum: What Trend Followers Can Learn From a Mostly One-Sided Commodity Signal</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/commodity-basis-momentum-positive-signals/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-03 · 1465 words</span>
+    </div>
+    <div class="body">
+Why This Matters to You
+
+
+
+<p class="wp-block-paragraph">Most long-short signals get treated like a light switch. Up means long, down means short. Pretty simple.</p>
+
+
+
+<p class="wp-block-paragraph">But what if half the switch isn’t wired to anything?</p>
+
+
+
+<p class="wp-block-paragraph">That’s the case Dennis Jung and Björn Uhl make about a commodity signal called basis momentum, which they describe as among the strongest predictors of commodity futures returns.</p>
+
+
+
+<p class="wp-block-paragraph">Basis momentum isn’t trend following. But it lives in the same futures markets, and many managed-futures and commodity strategies run their signals both ways, long and short. If you <a href="https://alphaarchitect.com/what-is-trend-following-a-painful-journey-to-smarter-investing/" target="_blank" rel="noopener">own a trend-following fund</a>, the question this paper asks is worth borrowing: do the short positions earn their keep?</p>
+
+
+
+<p class="wp-block-paragraph">Key points:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>One side carried the value.</strong> Across 43 commodity futures markets from 1960 to 2024, stronger positive readings predicted higher next-month returns. Below zero, the size of the reading had little predictive value for outright returns in the full sample.</li>
+
+
+
+<li><strong>No detectable incremental value from the negative side.</strong> For an investor already holding commodities, the negative side added essentially no value, and leaving it out cut trading in half. (In the standard version that ranks markets against each other, the short side still earned 3.33% a year.)</li>
+
+
+
+<li><strong>Looks weaker since 2010.</strong> In the authors’ main test, the gap between the two sides has narrowed and isn’t statistically reliable, though other ways of measuring volatility disagree. The authors call their strategy’s gains “the historical value of the information rather than a forecast of future profits.” The backtests are before costs unless noted.</li>
+</ul>
+
+
+
+The Most Important Chart
+
+
+
+<p class="wp-block-paragraph">First, what is basis momentum?</p>
+
+
+
+<p class="wp-block-paragraph">A commodity futures contract is an agreement to buy a commodity at a set price on a future date. Each commodity trades several contracts that expire at different dates. Lined up by expiry date, their prices form the <strong>futures curve</strong>. Basis momentum compares the past 12-month return of the nearest contract with the next one out. If the nearest contract has beaten the next one, the signal is positive. In the classic theory of commodity storage, that’s what you’d expect when near-term supply tightens.</p>
+
+
+
+<p class="wp-block-paragraph">Martijn Boons and Melissa Porras Prado put the signal on the map in the <em>Journal of Finance</em> in 2019. Jung and Uhl use their definition. Each market’s signal is measured against its own recent history, so “one unit” means a typical-sized reading for that market.</p>
+
+
+
+<figure class="wp-block-image size-full"><img src="https://alphaarchitect.com/wp-content/uploads/2026/11/basis-momentum-blog-1200x630-1.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">The chart shows how much next month’s return rose for each one-unit increase in the signal, split by the sign of the signal.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tr><th><strong>Period</strong></th><th class="has-text-align-right" data-align="right"><strong>Positive signals</strong></th><th class="has-text-align-right" data-align="right"><strong>Negative signals</strong></th><th><strong>Gap reliable at the usual bar of 2? (t-statistic)</strong></th></tr><tr><td>1960 to 2024</td><td class="has-text-align-right" data-align="right">0.059</td><td class="has-text-align-right" data-align="right">0.002</td><td>Yes (4.2)</td></tr><tr><td>1960 to 1999</td><td class="has-text-align-right" data-align="right">0.087</td><td class="has-text-align-right" data-align="right">0.011</td><td>Yes (3.5)</td></tr><tr><td>2000 to 2024</td><td class="has-text-align-right" data-align="right">0.040</td><td class="has-text-align-right" data-align="right">−0.011</td><td>Yes (2.7)</td></tr><tr><td>2010 to 2024 (overlaps the row above)</td><td class="has-text-align-right" data-align="right">0.028</td><td class="has-text-align-right" data-align="right">0.009</td><td>No (0.8)</td></tr></table></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Source: Table 2. Each number is the change in next-month return, measured in multiples of that market’s own monthly volatility, per one-unit rise in the signal. So 0.059 is about 6% of one month’s typical swing, not a 5.9% return. Fewer markets have data in the early years (36 markets in the 1960 to 1999 column).</em></p>
+
+
+
+<p class="wp-block-paragraph">Translated into returns: for a market with typical volatility (6.9% a month), one unit of a positive signal raised the expected return by 0.40% a month. One unit of a negative signal raised it by just 0.01%.</p>
+
+
+
+<p class="wp-block-paragraph">A <strong>t-statistic</strong> measures how far a result sits from zero compared with its noise. Researchers usually look for about 2. Because so many commodity signals have been tested, the authors set a tougher bar of 3. The full-sample gap clears it at 4.2. The 2000 to 2024 gap (2.7) clears only the usual bar. The chart’s “Gap t” labels show these same t-statistics.</p>
+
+
+
+Key Evidence
+
+
+
+<h3 id="h-two-kinds-of-information-both-signs-for-spreads-positive-only-for-direction" class="wp-block-heading">Two kinds of information: both signs for spreads, positive only for direction</h3>
+
+
+
+<p class="wp-block-paragraph">In the full sample, both positive and negative basis momentum readings helped predict how the nearest contract would perform relative to the next one over the following month. Stronger positive readings also predicted higher outright returns on the first three contracts. How far below zero a reading fell told investors little about those outright returns, but it still carried information for a calendar spread.</p>
+
+
+
+<h3 id="h-positive-only-rule-sharpe-ratio-of-0-85-vs-0-63-for-the-two-sided-version" class="wp-block-heading">Positive-only rule: Sharpe ratio of 0.85 vs. 0.63 for the two-sided version</h3>
+
+
+
+<p class="wp-block-paragraph">A <strong>Sharpe ratio</strong> is return per unit of risk. Higher is better.</p>
+
+
+
+<p class="wp-block-paragraph">The authors backtest simple rules from February 1990 to June 2024, before costs. A “positive-only” rule goes long, sized by the signal, when the signal is positive, and stays out otherwise. It had a Sharpe ratio of 0.85, versus 0.63 for the usual two-sided version and 0.43 for holding every market long. It traded about half as much as the two-sided version.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Three backtest caveats.</strong> The authors chose the split at zero after seeing the data’s shape. The 0.22 Sharpe gain over the two-sided version isn’t statistically significant. And the rule only ever buys (or stays out), so part of its return is the ordinary commodity premium. Still, it added 0.33% a month (t-statistic of 3.3) beyond what the two-sided signal and a long-only position explain. Academics call that unexplained return <strong>alpha</strong>. Capping each market’s position trims that alpha but doesn’t erase it: at five times a market’s equal share of capital, it’s 0.18% a month (t-statistic of 2.8).</p>
+
+
+
+<h3 id="h-0-71-after-costs" class="wp-block-heading">0.71 after costs</h3>
+
+
+
+<p class="wp-block-paragraph">At 10 basis points per unit traded, plus both legs of every roll (moving from an expiring contract to the next one), the positive-only rule’s Sharpe ratio falls to 0.71. The two-sided version falls to 0.35.</p>
+
+
+
+<p class="wp-block-paragraph">The results are hypothetical results and are NOT an indicator of future results and do NOT represent returns that any investor actually attained. Indexes are unmanaged and do not reflect management or trading fees, and one cannot invest directly in an index.</p>
+
+
+
+<h3 id="h-from-0-42-to-0-17-a-month-the-edge-looks-weaker-after-2009" class="wp-block-heading">From 0.42% to 0.17% a month: the edge looks weaker after 2009</h3>
+
+
+
+<p class="wp-block-paragraph">The gap between the slopes is 0.057 over the full sample but 0.018 since 2010 (t-statistic of 0.8). The authors’ fitted strategy, which sizes positive and negative readings separately, earned alpha of 0.42% a month through 2009 and 0.17% since 2010. The 0.17% isn’t statistically different from zero, but the drop itself isn’t statistically reliable either. Taken at face value, the numbers put the fall in the positive slope (0.088 to 0.012) in the 24 markets of the S&P GSCI index. In the other markets, the slopes barely moved. The difference between the two groups’ shifts isn’t statistically significant.</p>
+
+
+
+<p class="wp-block-paragraph">To be fair, the 95% confidence range for the 2010 to 2024 gap (−0.025 to 0.061) still includes the full-sample 0.057, so the evidence for a break is noisy too. And measured with 24- or 36-month volatility windows, the 2010 to 2024 gap has t-statistics of 3.2 and 3.0, with the strength coming from 2020 to 2024.</p>
+
+
+
+How to Explain This to Clients
+
+
+
+<p class="wp-block-paragraph">If you use a managed-futures or commodity strategy, it’s fair to ask the manager whether the short positions earn their keep.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bottom line:</strong> Basis momentum’s value in outright commodity returns historically came from positive signals, but that edge appears to have weakened since 2010, so treat this as a sharper question for managers, not a new trading rule.</p>
+
+
+
+The Paper
+
+
+
+<p class="wp-block-paragraph">Dennis Jung and Björn Uhl, “The Asymmetry of Basis Momentum in Commodity Futures.” SSRN working paper 7688304, November 2026 version, posted November 13, 2026.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Status:</strong> Working paper; not peer-reviewed.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7688304" target="_blank" rel="noopener">Paper</a> · <a href="https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7688304" target="_blank" rel="noopener">PDF via SSRN</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Abstract</strong> (the authors’ words):</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Basis momentum, a leading predictor of commodity futures returns, is traded as a symmetric long-short signal. We show that its two signs carry different information. In 43 commodity futures markets over 1960–2024, returns rise after positive basis momentum and, on average, do not fall after negative basis momentum: at the median volatility, one unit of a positive signal raises the expected return by 0.40% per month and one unit of a negative signal by 0.01%, and the difference between the two slopes has a t-statistic of 4.2. The signal carries two kinds of information. Both signs predict the spread between the first two contracts with similar slopes, whereas only positive signals predict the level of the curve, the return its contracts share. A neural network whose specification contains no split or kink recovers the same shape, and two slopes capture what it finds. In the opportunity set, the positive side carries the value, and short positions on negative signals earn no premium. The pattern is not explained by volatility or temporary price pressure and fits the theory of storage, in which a tightening front of the curve signals scarcity. The contrast between level and spread persists after 2010, while the difference between the outright slopes narrows.</p>
+</blockquote>
+<p><a href="https://alphaarchitect.com/commodity-basis-momentum-positive-signals/" target="_blank" rel="noopener">Basis Momentum: What Trend Followers Can Learn From a Mostly One-Sided Commodity Signal</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/commodity-basis-momentum-positive-signals/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>

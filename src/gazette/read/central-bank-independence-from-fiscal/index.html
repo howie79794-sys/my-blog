@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Central bank independence from fiscal pressures · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>货币 · 财政</div>
+    <h1 class="title">Central bank independence from fiscal pressures</h1>
+    <div class="byline">
+      <span class="author">约翰·科克伦</span><span class="dot">◆</span>
+      <span class="src"><a href="https://www.grumpy-economist.com/p/central-bank-independence-from-fiscal" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-04 · 1467 words</span>
+    </div>
+    <div class="body"><p>The standard “independence” analysis thinks about central banks resisting Phillips curve pressures. Going forward, pressure to accommodate debt and deficits will, I believe, be more important: to hold down interest costs on the debt, directly with interest rate policy, via regulatory financial repression, or by buying large amounts of debt in return for newly created money. This little <a href="https://www.imf.org/en/publications/fandd/issues/2026/12/point-of-view-when-debt-meets-inflation-john-cochrane" target="_blank" rel="noopener">essay for the IMF Finance and Development Magazine </a>explores the question. The <a href="https://www.imf.org/-/media/files/publications/fandd/article/2026/12/fd-dec2026-central-banking.pdf" target="_blank" rel="noopener">whole issue</a> is quite good, with thoughtful related contributions from Ricardo Reis, Viral Acharya, Anella Munro and Athanasios Orphanides, Charles Goodhart and Manoj Pradhan, Markus  Brunnermeier, Neil Shenai, Lars Svensson and many more on different topics, plus a nice profile of Monika Piazzesi. </p><strong>When Debt Meets Inflation </strong><p>In the early 1970s, US President Richard Nixon pressured Federal Reserve Chairman Arthur Burns to keep interest rates low, hoping to stoke the economy. Nixon won a second term, but inflation surged.</p><p>That episode is often cited as an example of political interference that threatens central bank independence. It also centers on the trade-off between inflation and unemployment. But today and going forward, pressure to help the government manage its debt is the bigger challenge.</p><p>Much has changed since the 1970s. US government debt held by the public has quadrupled to roughly 100 percent of GDP. Social programs generate projections of endless deficits, casting doubt on government’s ability and will to repay debt. The government also meets each crisis with massive bailouts and stimulus programs financed by borrowing and printing money. The story is similar in other advanced economies.</p><p>Central banks cannot control inflation without fiscal support. This is <a href="https://www.johnhcochrane.com/research-all/inflation-neutrality" target="_blank" rel="noopener">true</a> in every halfway reasonable economic theory of inflation—Keynesian, monetarist, new-Keynesian, and of course <a href="https://www.johnhcochrane.com/research-all/the-fiscal-theory-of-the-price-level-1" target="_blank" rel="noopener">fiscal theory</a>. By raising rates, the central bank increases the government’s debt-service costs. If inflation comes down, the government must repay debt with more valuable currency. Both consequences require tighter fiscal policy. Without that tightening, disinflationary monetary policy must eventually fail. Higher interest rates or tighter money may reduce inflation temporarily, but inflation will come roaring back. Economists Neil Wallace and Thomas Sargent <a href="https://www.minneapolisfed.org/research/quarterly-review/some-unpleasant-monetarist-arithmetic" target="_blank" rel="noopener">called it</a> “unpleasant monetarist arithmetic.”</p><p>That proposition rings true in history. In Argentina, Brazil, and elsewhere in <a href="https://manifold.bfi.uchicago.edu/projects/monetary-fiscal-history-latin-america-1960-2017" target="_blank" rel="noopener">Latin America</a>, central bank efforts to control inflation have failed in the absence of fiscal support.</p><p>Many if not most large inflations clearly stem from uncontrolled deficits. And inflation has also vanished when its underlying fiscal source was cured, without tight money. The <a href="https://www.minneapolisfed.org/research/wp/wp158.pdf" target="_blank" rel="noopener">end of hyperinflation</a> in Austria and Germany in the 1920s is a classic example.</p><p>Debt and deficits do not matter so much as credible repayment. Countries have repaid large debts without inflation. For example, Britain repaid debt of almost 200 percent of GDP following the Napoleonic wars. Conversely inflation or currency crises have <a href="https://rogoff.scholars.harvard.edu/time-different%E2%80%94data-files" target="_blank" rel="noopener">broken out</a>when people lost faith in a government’s ability to repay relatively small debts. Why is the dollar not rapidly inflating now, despite bleak budget projections? Because people believe the US government will eventually make good on its obligations. That faith can quickly evaporate.</p>Resisting pressure<p>Governments set up central banks in part to resist fiscal inflation. Governments thereby commit to repay debt. This original purpose of central banks is half forgotten. We will need to remember.</p><p>Governments have granted central banks numerous tools to resist fiscal inflation: independence, price-stability mandates, a monopoly on money issuance, power to set short-term interest rates, a separate balance sheet, rules limiting their purchases of Treasury debt, and bank regulation authority.</p><p>When fiscal problems erupt, governments want low interest rates to reduce their debt-servicing costs. They want to print money or have central banks buy debt at inflated prices. They may want to force banks to buy and hold government debt at artificially low yields. The US did all of these in World War II. In the future, governments may want central banks to cease paying interest on reserves.</p><p>Central banks were set up to help the government resist these temptations. In the extreme, a central bank can refuse to buy government debt or lend to the government. Let rates rise as they will. Let rollovers fail. Let the government then reform its fiscal policies so that bondholders will once again buy debt. Let it seek temporary help elsewhere, such as from the IMF, or default. Yes, inflation always and everywhere needs fiscal support as well as monetary restraint, but a sufficiently empowered central bank can force noninflationary fiscal policy.</p><p>These measures are evidently not strong enough to stop all fiscal inflations, nor arguably should they be. You want to tie your hands to the mast just enough to resist the Sirens, but not so much that you drown if the ship sinks. My point: Resisting fiscal inflation is central to the design of independent central banks. How much they can and will resist will be our central concern.</p><p>Many if not most large inflations clearly stem from uncontrolled deficits.</p>From crisis to crisis<p>We have already seen two decades of monetary-fiscal interactions, though so far central banks have been willing and often unintentional participants. The era of zero nominal rates, starting in 2008, did much to ease fiscal pressure. In widespread quantitative easing, central banks bought government debt in exchange for new money, explicitly hoping to lower long-term rates and incidentally shortening the maturity structure of government debt.</p><p>The inflation surge that followed the COVID-19 pandemic was, <a href="https://www.johnhcochrane.com/research-all/inflation" target="_blank" rel="noopener">in my view</a>, caused by the elephant in the room: trillions in deficit spending with no hint of a plan for repayment. The Fed, the European Central Bank (ECB), and other central banks helped by holding interest rates near zero (or less than zero) for two years and by purchasing long-term government bonds in record amounts.</p><p>Supply and energy price shocks are often blamed for fueling this inflation, but they could not have done so without monetary and fiscal accommodation. There is an economic argument that inflation was appropriate, to make bondholders rather than taxpayers cover the cost of pandemic and postpandemic spending. Such inflation follows many wars. But inflation was a choice. If we don’t want inflation again, we must be honest about its sources and the choices that produced it.</p><p>The ECB was admirably <a href="https://www.johnhcochrane.com/research-all/euro-book" target="_blank" rel="noopener">set up to counter pressures</a>for fiscal inflation. Yet through the global financial crisis, the sovereign debt crises, and the COVID and post-COVID fiscal expansion, the ECB bought huge amounts of sovereign debt. Now the ECB intervenes routinely to hold down spreads. Its <a href="https://www.gsb.stanford.edu/faculty-research/working-papers/what-does-it-take-quantifying-cross-country-transfers-eurozone" target="_blank" rel="noopener">internal mechanisms</a> add up to a <a href="https://www.gsb.stanford.edu/faculty-research/working-papers/what-does-it-take-quantifying-cross-country-transfers-eurozone" target="_blank" rel="noopener">large fiscal transfer</a>. Europe’s national bank regulators still encourage banks to gorge on domestic sovereign debt, so banks are hostages to sovereign restructuring.</p>A new mandate<p>We are primed for inflation on a larger scale. Another crisis will come. Imagine a large war or geopolitical confrontation, a massive cyberattack or bioterror attack. Trade comes to a standstill. A financial crisis and a recession erupt. Governments will want to borrow and print trillions for bailouts, stimulus, and military spending. But with the memory of 2021–23 inflation still fresh, and with the long-term fiscal hole still unresolved, will investors really buy and hold tens of trillions of new debt?</p><p>Crises erupt when there is a lot of short-term debt, frequently rolled over, with poor repayment prospects and shaky accounting, and when few people see risks. That describes sovereign debt. Central banks will face immense pressure to intervene to avoid default. And they likely will, seeing it as their job to stop all crises with rivers of new money. The inflation will erupt faster and larger.</p><p>Central banks are poorly prepared to stop such inflation. They willingly participated in the joint monetary-fiscal inflation of 2021–23. They interpret their price stability mandate weakly, and do not see their job as stopping fiscal inflation. And, though it sounds nice to say that central banks are a precommitment mechanism for fiscal rectitude, there are limits. Do we really want central banks to force an explicit default rather than allow inflation? We surely would not have wanted to lose World War II on the altar of price stability. And the decision to inflate, default, or dramatically change taxes and spending is not appropriate for a politically independent central bank. But where is the line? How much should central banks resist, and be able to resist?</p><p>In the US, I would rather see Congress give the Fed a stronger price-stability mandate that includes events such as these. Then it would be up to Congress to declare a state of emergency, allow the tools that lead to fiscal inflation, and take responsibility for the result. Congress promptly took similar action in 2008.</p><p>Debt and deficits hang over monetary policy. Fiscal-monetary coordination, long an esoteric topic in economic theory, belongs back squarely at the center of our attention, both for policy and institutional choices.</p><p class="button-wrapper" data-attrs="{&quot;url&quot;:&quot;https://www.grumpy-economist.com/subscribe?&quot;,&quot;text&quot;:&quot;Subscribe now&quot;,&quot;action&quot;:null,&quot;class&quot;:null}" data-component-name="ButtonCreateButton"><a href="https://www.grumpy-economist.com/subscribe?" target="_blank" rel="noopener">Subscribe now</a></p><p class="button-wrapper" data-attrs="{&quot;url&quot;:&quot;https://www.grumpy-economist.com/p/central-bank-independence-from-fiscal?utm_source=substack&utm_medium=email&utm_content=share&action=share&quot;,&quot;text&quot;:&quot;Share&quot;,&quot;action&quot;:null,&quot;class&quot;:null}" data-component-name="ButtonCreateButton"><a href="https://www.grumpy-economist.com/p/central-bank-independence-from-fiscal?utm_source=substack&utm_medium=email&utm_content=share&action=share" target="_blank" rel="noopener">Share</a></p></div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://www.grumpy-economist.com/p/central-bank-independence-from-fiscal" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
