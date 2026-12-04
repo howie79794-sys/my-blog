@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>AI biosecurity: What can we do? · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="dropcap">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>宏观 · 科技 · 中国观察</div>
+    <h1 class="title">AI biosecurity: What can we do? </h1>
+    <div class="byline">
+      <span class="author">诺亚·史密斯</span><span class="dot">◆</span>
+      <span class="src"><a href="https://www.noahpinion.blog/p/ai-biosecurity-what-can-we-do" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-04 · 1959 words</span>
+    </div>
+    <div class="body"><figure><a href="https://substackcdn.com/image/fetch/$s_!26-x!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffc765a31-1ce0-4d23-b7e2-e0b6a3f65de5_1050x700.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!26-x!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffc765a31-1ce0-4d23-b7e2-e0b6a3f65de5_1050x700.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a></figure><p>As regular readers of this blog know quite well, I think AI biosecurity is the most pressing and important issue facing our species right now. I wrote about why back in August:</p><p>The basic story here is that, like computer code, the human body has vulnerabilities that can be exploited to kill us. Viruses, bacteria, and other infectious agents often do this <em>by accident</em>, as part of their quest to survive and reproduce. But with AI, humans can do this <em>intentionally</em>, which could make viruses and other biological agents much more deadly, because they would kill on purpose instead of by accident. </p><p>Furthermore, as we’re discovering with the wave of cyberattacks, there is absolutely no shortage of humans who are willing to tell AI to create hyper-deadly pathogens. Here’s just one example, but there are many many many many more:</p><p>Of course AI can also help <em>improve </em>biosecurity — designing vaccines and treatments, enhancing pathogen detection and early warning systems, and devising other defenses like sterilization of indoor air. But unlike in cybersecurity, the system being secured — a human body instead of a piece of code — is not well-understood enough or malleable enough to render it nigh-impregnable. Our bodies will never be fortresses. </p><p>And so if we’re going to defend against AI bio-risk, part of that defense is going to have to take place outside our bodies — in addition to hardening our physical defenses, we have to work as hard as we can to <em>prevent doomsday bioweapons from being created in the first place</em>, or we will never be safe.</p><p>A number of biologists have been pushing back against this bio-risk narrative. But that in and of itself is little consolation. Again and again and again, human domain experts have been astonished by how fast AI attained superhuman competence in their fields. In an interview in October, Terence Tao — widely regarded as the world’s greatest living human mathematician — <a href="https://www.instagram.com/p/DgBTpR3EXq7/?hl=en" target="_blank" rel="noopener">predicted that it would probably take AI until 2050</a> to crack the Riemann Hypothesis. AI solved the Riemann Hypothesis just <em>weeks later</em>.<a href="#footnote-1" target="_blank" rel="noopener">1</a> </p><p>Biology is not math, of course. If it were, doomsday pathogens would have already arrived <em>today</em>, and we’d all be dead. But “I don’t believe AI can kill us until we actually die” is a very foolish attitude toward risk management. If we’re going to forestall truly catastrophic risks, we can’t afford to think about what AI can do <em>today</em>, or even what AI will be able to do a year from now. We have to think about <strong>what AI will be able to do by the time we get a robust society-wide bio-defense system in place</strong>. </p><p>That means we need to skate to where the proverbial puck is going to be. And the puck is moving very, very quickly. There are indications that biologists, too, are prone to underestimating the time it takes AI to get good in their field:</p><p>And here’s a report on how good OpenAI’s models — not specialized bio models, but the same LLMs that you use every day — have become at designing functional proteins:</p><p>Fortunately, some biologists are starting to be appropriately concerned. Kevin Esvelt, who works at MIT and specializes in evolutionary engineering, wrote a long and thoughtful tweet back in September about catastrophic AI bio-risk:</p><p>You should really read the whole thing, but here are some key excerpts:</p><blockquote><p>My ask to colleagues: please do not casually assert with confidence that nothing biological could bring down civilization…</p><p>Contrast [previous threats] with pandemic weapons, where any credible genomic blueprints for an accessible virus could be realized within weeks to months using synthetic DNA and existing reverse genetics protocols. Sure, any given design might fail; in bio, most project ideas do. But if you see enough potential shots on goal…we have a serious problem…</p><p>Some might be confused why <strong>we cannot rely on vaccines against catastrophic biorisk</strong>. Briefly, they'll reliably fail against an adversary who can generate a thousand new immune-evasive potentially functional viral variants using a biodesign model good enough to succeed at least 0.1% of the time. Make them all, and let natural selection sort them out… or simply be cleverer than nature. We don't yet have such models, but many of my (well-meaning but security-naive) colleagues are trying…</p><p>Others have asserted that everything is fine because DNA synthesis screening will prevent misuse. I'd love for that to be the case, but <strong>our currently employed defenses of the digital-to-physical bottleneck are woefully inadequate</strong>…</p><p><strong>AI isn't there yet, but the writing's on the wall</strong>: an LLM has already disclosed a novel form of bioweapon that I hadn't realized was possible. This didn't require any special creativity, only knowing more about particular distinct subfields of biology than I did. It's entirely possible that no single human had all of the pieces, but once you have them, the way they fit together is obvious if you're thinking about misuse.<br><br>If current LLMs can already teach me something novel in that category, why should we doubt that <strong>future models will be able to do even better</strong>? Each of us knows very little, even of the published literature. So much more is possible…Given that LLMs are already capable of weapons-relevant insights that escape human experts, <strong>we should assume that future AIs will be able to build several different forms of civilization-threatening weapons</strong>[.] [emphasis mine]</p></blockquote><p>Yes, there are important arguments as to why AI progress in biology will not be as seemingly instantaneous or godlike as its progress in math. As doubters love to point out, biology requires real-world data to confirm whether things work. When you train even the most powerful AI models on only small amounts of bio data, <a href="https://x.com/curiouswavefn/status/2121325246536183933" target="_blank" rel="noopener">they hit the wall pretty fast</a>. </p><p>But at the same time, it’s possible that <em>existing</em> bio data already holds much more information than humanity has been able to extract! As Esvelt notes, AI is able to learn and synthesize much more of the existing bio literature than any single human or team of humans could do. The technique for creating doomsday bioweapons may already exist as a combination of existing research insights! </p><p>On top of that, existing data on cellular processes, chemistry, etc. may allow AI to create superhuman simulations of biological processes that would allow it to greatly increase the chances of any bioweapon design being powerful enough to destroy much of humanity on the first try. As Esvelt notes, “shots on goal” are what’s important here. If existing data allows AI to create simulations that increase the chance of a one-shot doomsday weapon from 0.000001% to 0.1%, that’s catastrophic, existential risk right there.</p><p>Chemical simulations are certainly getting very good, very fast:</p><p>AI simulations are now <a href="https://x.com/sundarpichai/status/2127810568619012413" target="_blank" rel="noopener">dramatically speeding up drug research</a>. That’s good, but what can be used to preserve live can often more easily be used to destroy it. </p><p>And at the same time, the amount of bio data available to AI models is increasing rapidly. AI labs are buying huge amounts of bio data in order to make their models better at bio:</p><p>The labs are also buying robotic labs to create more real-world data automatically, at scale:</p><p>So the cost of telling ourselves comforting stories about the difficulty of one-shotting a doomsday virus might be very, very high indeed. It’s why I get frustrated with Ramez Naam and other futurists who <a href="https://x.com/ramez/status/2121375880006242433" target="_blank" rel="noopener">downplay</a> this most catastrophic of all catastrophic risks. </p><p>So I did a Substack Live with Ramez in which we discussed AI bio-risk. You can watch that discussion or read a transcript at the top of this post. </p><p>I gave all of my arguments in favor of taking AI bio risk much more seriously. In each case he listened to me but ultimately stuck with his prior belief that doomsday viruses are unreachably difficult even for AI. I didn’t start to get any traction until I started discussing my preferred solutions to the problem. </p><p>What I suggest we do about AI bio-risk is to develop a <strong>layered system of defenses</strong>. Here are the layers I suggested:</p><ol><li><p>We should <strong>control and monitor all biological lab machinery</strong> capable of advanced DNA synthesis. This is harder than controlling and monitoring the centrifuges and other equipment necessary for making nuclear weapons, but in principle it’s just the same thing.</p></li><li><p>We should use AI to <strong>monitor all biology labs on the planet</strong>, including <strong>all orders placed with those labs</strong>. We should do this unilaterally, as a joint project between the U.S. government and the big AI labs; we should not rely on China to help us. Every order should be scanned both for malicious intent, and for potentially harmful DNA sequences.</p></li><li><p>We should use AI to <strong>develop early-warning systems for pathogens</strong> in our air and water. </p></li><li><p>We should use AI to preemptively design <strong>non-pharmaceutical pathogen countermeasures</strong>, such as <a href="https://blueprintbiosecurity.org/resource/blueprint-for-far-uvc/" target="_blank" rel="noopener">sterilization of indoor air</a>. </p></li><li><p>We should use AI to preemptively figure out how to <strong>harden the human body</strong> against all kinds of external threats, including ones that have never evolved on their own but which a bioterrorist might intentionally create (such as mirror life).</p></li><li><p>We should create rapid-response task forces to accelerate <strong>AI discovery and rapid deployment of pharmaceutical countermeasures</strong> to new viruses or other pathogens, including vaccines, antivirals, and so on. </p></li></ol><p>When I laid out these ideas for Mez, I was able to persuade him to take my point of view more seriously, and we began to agree much more. Not to psychoanalyze my friend too much, but I think that illustrates a key principle — people enjoy thinking about problems only once there are ideas for solutions.</p><p>To be clear, I have no idea if these ideas are sufficient to save the human race. We might do all of this and die anyway. Or we might do it too slowly, so that the terrorists beat us to the punch and we die. But with a long list of ideas like this, I think we have a good chance to survive the coming decades. Encouragingly, people like Bill Gates who worry a lot about risks from AI are starting to <a href="https://www.nytimes.com/2026/09/29/opinion/ezra-klein-podcast-bill-gates.html" target="_blank" rel="noopener">hone in on bioweapons</a> as the single most dangerous thing. And also encouragingly, we’re starting to see a little bit of awareness and action from Congress:</p><blockquote><p>As <a href="https://www.science.org/content/article/ai-executives-join-call-stricter-regulation-synthetic-biology" target="_blank" rel="noopener">concerns mount that artificial intelligence could make creating dangerous pathogens even easier</a>, U.S. government–funded scientists who make and manipulate DNA sequences will face tougher regulations. The <a href="https://www.whitehouse.gov/wp-content/uploads/2026/11/NSTM-6-NASS-Policy.pdf" target="_blank" rel="noopener">National Policy for Nucleic Acid Synthesis Screening</a>, released on 5 November, will for the first time require these researchers to procure synthetic nucleic acids and benchtop synthesis equipment from U.S.-approved suppliers. Those vendors must verify their customers’ identities and screen orders for potentially dangerous sequences that, for example, could encode toxins or pathogens.</p><p>The policy, whose requirements will roll out in stages over the next 340 days, replaces a voluntary system of self-regulation, and some biosecurity experts view it as an important, if partial, step in the right direction. “It’s great, because it does something instead of nothing,” says Kevin Esvelt, a biotechnologist and biosecurity expert at the Massachusetts Institute of Technology. “It will make it harder to misuse DNA.”</p></blockquote><p>This is only one very minor step, of course, and it’s only part of one of my six proposed layers of defense-in-depth (layer #2). But it shows that even the people in D.C. are starting to wake up to the risk. It’s way too early to be optimistic, but it’s foolish to feel hopeless.</p><p class="button-wrapper" data-attrs="{&quot;url&quot;:&quot;https://www.noahpinion.blog/subscribe?&quot;,&quot;text&quot;:&quot;Subscribe now&quot;,&quot;action&quot;:null,&quot;class&quot;:null}" data-component-name="ButtonCreateButton"><a href="https://www.noahpinion.blog/subscribe?" target="_blank" rel="noopener">Subscribe now</a></p><p class="button-wrapper" data-attrs="{&quot;url&quot;:&quot;https://www.noahpinion.blog/p/ai-biosecurity-what-can-we-do?utm_source=substack&utm_medium=email&utm_content=share&action=share&quot;,&quot;text&quot;:&quot;Share&quot;,&quot;action&quot;:null,&quot;class&quot;:null}" data-component-name="ButtonCreateButton"><a href="https://www.noahpinion.blog/p/ai-biosecurity-what-can-we-do?utm_source=substack&utm_medium=email&utm_content=share&action=share" target="_blank" rel="noopener">Share</a></p><a href="#footnote-anchor-1" target="_blank" rel="noopener">1</a><p>In some recent forecasting exercises, virologists <a href="https://x.com/Research_FRI/status/2102799481066652089" target="_blank" rel="noopener">actually underestimated the time</a> it would take AI to learn their discipline, but that could hit an inflection point and flip very quickly. </p></div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://www.noahpinion.blog/p/ai-biosecurity-what-can-we-do" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
