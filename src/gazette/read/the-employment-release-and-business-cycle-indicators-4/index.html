@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>The Employment Release and Business Cycle Indicators · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>宏观 · 能源计量</div>
+    <h1 class="title">The Employment Release and Business Cycle Indicators</h1>
+    <div class="byline">
+      <span class="author">门齐·钦</span><span class="dot">◆</span>
+      <span class="src"><a href="https://econbrowser.com/archives/2026/12/the-employment-release-and-business-cycle-indicators-4" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-05 · 605 words</span>
+    </div>
+    <div class="body"><p>Nonfarm payroll (NFP) change at -6K vs. +92K Bloomberg consensus, m/m. Private NFP +6K vs. +86K consensus. Previous two  months revised down a total of 135K. Below is a picture of the cumulative change in private NFP employment since January 2025, from the latest two releases, from ADP, and as implied from the preliminary benchmark.</p>
+
+<p><a href="https://econbrowser.com/wp-content/uploads/2026/12/emplpix_nov26_000s.png" target="_blank" rel="noopener"><img src="https://econbrowser.com/wp-content/uploads/2026/12/emplpix_nov26_000s.png" referrerpolicy="no-referrer" loading="lazy" alt=""></a></p>
+<p><em><strong>Figure 1:</strong> Change in private nonfarm payroll employment since January 2025, from BLS November release (bold black), from October release (gray), from ADP (green), and from BLS preliminary benchmark (light blue square), all in 000’s, s.a. Source: BLS and ADP via FRED, BLS, and author’s calculations.</em></p>
+<p>Or in percent terms since January 2025:</p>
+<p><a href="https://econbrowser.com/wp-content/uploads/2026/12/emplpix_nov26.png" target="_blank" rel="noopener"><img src="https://econbrowser.com/wp-content/uploads/2026/12/emplpix_nov26.png" referrerpolicy="no-referrer" loading="lazy" alt=""></a></p>
+<p><em><strong>Figure 2:</strong> Private nonfarm payroll employment since January 2025, from BLS November release (bold black), from October release (gray), from ADP (green), and from BLS preliminary benchmark (light blue square), in logs 2025M01=0. Source: BLS and ADP via FRED, BLS, and author’s calculations.</em></p>
+<p>It’s difficult to pry ones’ eyes away from the 98K miss in nonfarm payroll. However, the mean absolute revision in 2025 going from 1st to 3rd release is 53K, it’s entirely possible that November’s job growth number will turn out to be positive. Instead, look to the trend. Looking at Figure 2 (which is drawn in relative log terms so a flattening slope is a deceleration in percent growth), it’s clear that’s there is deceleration in both the BLS and ADP series private NFP series.</p>
+<p>Some key indicators followed by the NBER’s Business Cycle Dating Committee now look like this (dark blue and orange lines are new):</p>
+<p><a href="https://econbrowser.com/wp-content/uploads/2026/12/recindic_short45.png" target="_blank" rel="noopener"><img src="https://econbrowser.com/wp-content/uploads/2026/12/recindic_short45.png" referrerpolicy="no-referrer" loading="lazy" alt=""></a></p>
+<p><em><strong>Figure 3: </strong>NFP employment (bold blue), civilian employment with smoothed population controls (bold orange), industrial production (red), personal income excluding current transfers in Ch.2017$ (bold light green), manufacturing and trade sales in Ch.2017$ (black), and monthly GDP in Ch.2017$ (pink), GDP (blue bars), all log normalized to 2025M01=0. Source: BLS via FRED, BLS, Federal Reserve, BEA 2026Q3 2nd release, <a href="https://www.spglobal.com/marketintelligence/en/mi/research-analysis/us-monthly-gdp-index-for-october-2022.html" target="_blank" rel="noopener">S&P Global Market Insights</a> (nee Macroeconomic Advisers, IHS Markit) (10/2/</em><em>2026 release), and author’s calculations.  </em></p>
+<p>Alternative indicators are shown in Figure 4 (orange line is new):</p>
+<p><a href="https://econbrowser.com/wp-content/uploads/2026/12/recindic_short45altb.png" target="_blank" rel="noopener"><img src="https://econbrowser.com/wp-content/uploads/2026/12/recindic_short45altb.png" referrerpolicy="no-referrer" loading="lazy" alt=""></a></p>
+<p><em><strong>Figure 4:</strong> Civilian employment adjusted to NFP concept smoothed population controls, using experimental controls for 2025 (bold orange), manufacturing production (red), ADP private nonfarm payroll employment (light green), real retail sales, CPI deflated (black), freight services indexes (brown), and coincident index in Ch.2017$ (pink), GDO (blue bars), all log normalized to 2025M01=0. Source: BLS, ADP via FRED, Census,  <a href="https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/state-coincident-indexes" target="_blank" rel="noopener">Philadelphia Fed</a>, <a href="https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/early-benchmark-revisions" target="_blank" rel="noopener">Philadelphia Fed</a>, Bureau of Transportation Statistics, Federal Reserve via FRED, BEA 2026Q3 2nd release,</em><em> and author’s calculations.</em></p>
+<p>The establishment and household surveys (CES, CPS) measures are in broad agreement this month, with the household series flatlining. The research series adjusting the household series to the nonfarm payroll concept declined noticeably (keeping in mind all household series measures are more volatile than establishment series). This may reflect the fact that exclusion of self-employed might be driving this outcome.</p>
+<p>On the employment numbers, Goldman Sachs’s “bottom line” includes this statement:</p>
+<blockquote><p>…the three-month average of payroll growth stands at 47k (vs. 137k prior to today’s report), and our estimate of the underlying pace of job growth based on the payroll and household surveys stands at 35k (vs. 124k prior to today’s report), both of which are in the neighborhood of the breakeven rate. The unemployment rate fell 0.11pp to 4.03%, reflecting a 22k increase in employment but a 178k decline in the size of the labor force.</p></blockquote>
+<p>Figure 5 shows the deceleration in labor force and population growth.</p>
+<p><a href="https://econbrowser.com/wp-content/uploads/2026/12/pop_laborforcepix_000s.png" target="_blank" rel="noopener"><img src="https://econbrowser.com/wp-content/uploads/2026/12/pop_laborforcepix_000s.png" referrerpolicy="no-referrer" loading="lazy" alt=""></a></p>
+<p><em><strong>Figure 5:</strong> Change in population (blue), and labor force (red), both in 000’s. Source: BEA via FRED (series POPTHM), and <a href="https://www.bls.gov/cps/methods/population-controls/experimental-series-accounting-for-January-2025-population-control-effects.htm" target="_blank" rel="noopener">BLS</a>, and author’s calculations.</em></p>
+
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://econbrowser.com/archives/2026/12/the-employment-release-and-business-cycle-indicators-4" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>

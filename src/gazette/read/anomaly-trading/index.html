@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>When Everyone Chases the Same Signal, Markets Get Worse: New Evidence on Anomaly Trading and Liquidity · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">When Everyone Chases the Same Signal, Markets Get Worse: New Evidence on Anomaly Trading and Liquidity</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/anomaly-trading/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-05 · 1464 words</span>
+    </div>
+    <div class="body">
+<p class="wp-block-paragraph">The academic finance literature has documented hundreds of “anomalies” — stock characteristics that appear to predict returns above what standard risk models explain. Thus, each anomaly represents a potential trading strategy. Investment firms have taken notice, building factor funds, quant strategies, and long-short portfolios around these signals. Michael Cooper and Hanjun Kim, authors of the August 2026 study, “<a href="https://protect.checkpoint.com/v2/r01/___https:/papers.ssrn.com/sol3/papers.cfm?abstract_id=7260098___.YXAzOnNhcmFncmlsbG86Yzpnb29nbGVfbWFpbF9hdHRhY2htZW50OmMxMzFkNzE0NjFmYTM5NTc4NmU0MzUxNGRiMjYwZTMyOjc6MjJkMzoyYzAxYzcxYjA3NjVhMTJkYmI0MDVhYTdjZTMyNjU2N2VjZjVjYjc5YTllZmRhOGMxOGU5NjliZGFhNzA5Yjk4OnA6VDpO" target="_blank" rel="noopener">Anomaly Exposure and Market Quality</a>,” asked an important question: What happens to a stock’s trading environment when it becomes a magnet for anomaly-based trading?</p>
+
+
+
+<p class="wp-block-paragraph">Their answer is that heavy anomaly exposure comes with a real cost — wider spreads, higher volatility, and greater adverse selection. For investors implementing factor and anomaly strategies, this has direct implications for expected net-of-cost returns.</p>
+
+
+
+<strong>What the Authors Examined</strong>
+
+
+
+<p class="wp-block-paragraph">Cooper and Kim use the 153 anomaly characteristics catalogued in Jensen, Kelly, and Pedersen’s widely used <a href="https://protect.checkpoint.com/v2/r01/___https:/jkpfactors.com/___.YXAzOnNhcmFncmlsbG86Yzpnb29nbGVfbWFpbF9hdHRhY2htZW50OmMxMzFkNzE0NjFmYTM5NTc4NmU0MzUxNGRiMjYwZTMyOjc6Mzg1MzplMjgwYWViNGE0MzIzMDljMjIyYzMzMDlkYTAzMTRiM2IyMWUyMzZjMzg4MzhhYzA4Njc2YWM1YzFjMzA0ODdlOnA6VDpO" target="_blank" rel="noopener">global factor dataset</a>, spanning 1993 through October 2025. Each month, they sort stocks into deciles on each of the 153 characteristics using NYSE breakpoints. A stock’s “LongExp” is simply a count: how many of the 153 anomalies place this stock in the extreme decile on the long side (i.e., the side a long-short anomaly strategy would buy)? “ShortExp” is the count for the short side.</p>
+
+
+
+<p class="wp-block-paragraph">The average stock appears in the extreme long decile of about 18 anomalies and the extreme short decile of about 22 anomalies in a given month, out of a possible 153 — meaning exposure is concentrated in a subset of stocks rather than spread evenly.</p>
+
+
+
+<p class="wp-block-paragraph">They then link this exposure measure to next-month market quality, using high-frequency NYSE Trades and Quotes data to construct quoted spreads, effective spreads, realized spreads, depth, trading volume, intraday volatility, and measures of adverse selection and order imbalance. The core regression controls for stock and time fixed effects, plus price, size, volume, and volatility, so the results reflect the incremental relationship between anomaly exposure and market quality, not just larger or smaller stocks behaving differently.</p>
+
+
+
+<strong>Key Findings</strong>
+
+
+
+<p class="wp-block-paragraph">Anomaly exposure is associated with meaningfully worse market quality. A one-standard-deviation increase in either long or short exposure is associated with roughly 13-15% wider quoted, effective, and realized spreads, and a 26-27% increase in intraday volatility. For context, the authors note these magnitudes are comparable to or larger than the liquidity effects documented around informed trading and order-imbalance events in the microstructure literature.</p>
+
+
+
+<p class="wp-block-paragraph">The effect is not just about stocks that appear “special” — it’s causal-looking, not just correlational. The authors’ biggest concern is that anomaly exposure could simply be picking up something else about risky or volatile firms. They address this with two identification strategies. First, they isolate stocks that mechanically gain exposure to an anomaly purely because that anomaly transitions from unpublished to published — with the stock’s underlying position and characteristics unchanged. Second, they look at “boundary” stocks that cross from, say, decile 9 into decile 10 (an extreme decile) rather than jumping from the middle of the distribution — a transition that shouldn’t reflect a large change in fundamentals. In both settings, market quality still deteriorates, which argues against the results being purely a story about riskier firms mechanically sorting into anomaly extremes.</p>
+
+
+
+<p class="wp-block-paragraph">Publication matters — a lot. Consistent with prior evidence that investors learn about anomalies from academic publication (the well-known McLean and Pontiff finding that published anomalies see returns decay post-publication), the market-quality effects are far larger for published anomalies than for yet-to-be-published ones — particularly on the long side, where a one-standard-deviation increase in exposure to published anomalies is associated with roughly 23-25% wider spreads, versus only about 2-4% for unpublished anomalies.</p>
+
+
+
+<p class="wp-block-paragraph">Balanced exposure is worse than lopsided exposure. This is one of the more novel findings. A stock that is heavily represented on both the long and short sides of different anomalies simultaneously — a genuinely ambiguous signal — sees a substantially larger deterioration in market quality than a stock that is lopsidedly long or lopsidedly short. For the most balanced-exposure stocks, a one-standard-deviation increase in long exposure raises quoted spreads by about 23%, versus roughly 9% for the most imbalanced stocks. The authors interpret this as evidence that anomaly signals convey information, and ambiguous or conflicting signals create more genuine uncertainty (and thus more adverse selection) than clear ones.</p>
+
+
+
+<p class="wp-block-paragraph">Adverse selection, not simple order imbalance, looks like the main mechanism. Both long and short exposure increase adverse selection costs by an economically meaningful amount (roughly 13% relative to the mean). Order-imbalance patterns are more mixed — long exposure actually increases both buy and sell order flow rather than pushing volume in one direction — suggesting the market-quality deterioration isn’t simply “everyone piling in on one side” but reflects genuine disagreement and difficulty pricing the signal.</p>
+
+
+
+<strong>Investor Takeaways</strong>
+
+
+
+<p class="wp-block-paragraph">For practitioners running or evaluating factor and anomaly-based strategies, a few implications stand out:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://alphaarchitect.com/arbitrage-and-the-trading-costs-of-etfs/" target="_blank" rel="noopener">Trading costs</a> on crowded anomaly stocks are likely understated in backtests that don’t explicitly model liquidity feedback. If a stock’s anomaly exposure itself widens the spread you’ll pay to trade it, the realized cost of implementing a strategy on heavily-exposed names is higher than a backtest using historical average spreads would suggest — precisely because those spreads were partly a function of the crowding the strategy itself would create.</li>
+
+
+
+<li>This is a caution against strategies that concentrate exposure on stocks with balanced long/short signals across multiple anomalies, since those are the names where the paper finds the largest market-quality deterioration — and by extension, likely the highest implementation costs.</li>
+
+
+
+<li>The publication-effect finding reinforces a familiar lesson: post-publication anomaly returns are lower net of costs than pre-publication returns for two reasons, not one. It’s not just that mispricing gets arbitraged away (the standard explanation); trading frictions themselves get worse once a signal is widely known and widely traded, which further erodes what’s left of the premium.</li>
+
+
+
+<li>Diversification and index-fund style implementation may help. In my view, strategies that spread exposure across many stocks and avoid concentrated bets should be less exposed to the liquidity penalty this paper identifies than concentrated single-anomaly strategies, though the paper does not test this directly.</li>
+</ul>
+
+
+
+<strong>Implications for Market Efficiency and Active Management</strong>
+
+
+
+<p class="wp-block-paragraph">The paper’s findings sit at an interesting intersection of two long-running debates.</p>
+
+
+
+<p class="wp-block-paragraph">On market efficiency, the results suggest a kind of self-limiting mechanism in the anomaly literature. As anomalies get published and more capital chases them, two things happen simultaneously: the return premium shrinks (well documented by McLean and Pontiff and others) and the cost of trading the stocks in question rises (the new contribution here). Both forces point the same direction — toward eroding the after-cost profitability of anomaly-based strategies over time. This is consistent with markets being “efficient enough” in the sense that publicized inefficiencies get competed away, but it adds a microstructure dimension to that story: some of the erosion isn’t just prices moving toward fair value, it’s transaction costs rising as more traders try to exploit the same signal.</p>
+
+
+
+<p class="wp-block-paragraph">For active management, the findings cut in a direction that should reinforce, rather than undermine, the standard evidence-based case for skepticism toward complex, concentrated strategies. If greater and more ambiguous anomaly exposure produces wider spreads and higher volatility, then active managers attempting to exploit crowded signals face a moving target: the very act of many managers trading the same anomaly degrades the liquidity of the stocks involved, raising the bar for what a manager needs to earn gross of costs just to break even net of costs. This is a variant of the classic capacity-constraint problem in active management, but framed through a market-quality lens rather than a pure returns lens.</p>
+
+
+
+<p class="wp-block-paragraph">It’s also worth noting what the paper does not claim. The authors are not arguing that anomaly-based investing is worthless or that all anomaly exposure is bad; they’re documenting a cost that has been largely absent from the conversation about anomaly returns, which has focused overwhelmingly on gross return predictability. Whether an anomaly strategy is worth pursuing still depends on whether the gross premium — net of the liquidity costs this paper quantifies — remains attractive after implementation. For widely known, heavily traded anomalies with balanced long/short crowding, this paper suggests that net figure is likely thinner than gross-return studies alone would imply.</p>
+
+
+
+<p class="wp-block-paragraph"><em>Larry Swedroe is the author or co-author of 18 books on investing, including his latest</em> <a href="https://protect.checkpoint.com/v2/r01/___https:/www.amazon.com/Enrich-Your-Future-Successful-Investing/dp/1394245440/ref=sr_1_1?crid=3RSLEXNWFJGYP&dib=eyJ2IjoiMSJ9.R1VwlsG9zUQwWdwscc3NP8mrjk7yvpOsc8gS-IQr_P9YMyeB6-FnVz5B0l6LyVkJ.cgZAa-TYyIIkglIdnidRW0U0kgBunicjH2ys3ENuj_E&dib_tag=se&keywords=enrich+your+future+larry+swedroe&qid=1784154596&sprefix=Enrich+Your+Future%2Caps%2C147&sr=8-1___.YXAzOnNhcmFncmlsbG86Yzpnb29nbGVfbWFpbF9hdHRhY2htZW50OmMxMzFkNzE0NjFmYTM5NTc4NmU0MzUxNGRiMjYwZTMyOjc6MDg3NDo5OTYwM2FmNzE2OWExMzhjMGZhYmY4MGQ1ZTQzNGNiMWI3YTkyODhjMWYwM2FjN2M2MGM3MjViZGMzNDIyYTM3OnA6VDpO" target="_blank" rel="noopener"><em>Enrich Your Future</em></a><em>. He is also a consultant to RIAs as an educator on investment strategies. He has spent decades helping advisors and investors apply the evidence from academic finance to real-world portfolios. This article is for informational and educational purposes only and should not be construed as specific investment, accounting, legal, or tax advice.</em></p>
+<p><a href="https://alphaarchitect.com/anomaly-trading/" target="_blank" rel="noopener">When Everyone Chases the Same Signal, Markets Get Worse: New Evidence on Anomaly Trading and Liquidity</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/anomaly-trading/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
