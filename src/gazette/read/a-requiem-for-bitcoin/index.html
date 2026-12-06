@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>A requiem for Bitcoin · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="dropcap">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>宏观 · 科技 · 中国观察</div>
+    <h1 class="title">A requiem for Bitcoin</h1>
+    <div class="byline">
+      <span class="author">诺亚·史密斯</span><span class="dot">◆</span>
+      <span class="src"><a href="https://www.noahpinion.blog/p/a-requiem-for-bitcoin" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-07 · 1514 words</span>
+    </div>
+    <div class="body"><figure><a href="https://substackcdn.com/image/fetch/$s_!bzVr!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa3b3ec41-a3eb-48a4-90ff-ed575fbc4d76_928x696.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!bzVr!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa3b3ec41-a3eb-48a4-90ff-ed575fbc4d76_928x696.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Photo by <a href="https://unsplash.com/@eagleeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Julia Eagle</a> on <a href="https://unsplash.com/photos/a-pile-of-silver-coins-sitting-on-top-of-a-red-carpet-QhE2XFt-Lo8?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></figcaption></figure><p><em>“Have fun staying poor.” — Udi Wertheimer</em></p><p>In the end, I didn’t make much money off of Bitcoin. I bought back in 2017 when it had already experienced most of its spectacular gains. I had been meaning to sell it a couple months ago, in order to raise some cash to buy some AI stocks, but I forgot. I ended up selling a few days ago, in the middle of an epic crash that has taken the original cryptocurrency down to $43,000:</p><figure><a href="https://substackcdn.com/image/fetch/$s_!aXBm!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbb6b4c65-51ce-41f8-a1f0-e657a10bc839_866x540.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!aXBm!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbb6b4c65-51ce-41f8-a1f0-e657a10bc839_866x540.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a></figure><p>I ended up making somewhere between a 12% and 13% annualized return on my Bitcoin “investment”, which is just about what I would have made if I had put the money in the S&P 500. In other words, I did not beat the market. </p><p>Why did I sell my Bitcoin? Most people are selling right now because they think <a href="https://www.wsj.com/finance/currencies/ai-cryptography-breakthroughs-spark-fears-of-a-bitcoin-doomsday-edbd6609" target="_blank" rel="noopener">cryptocurrency could be compromised by AI</a>. AI has become superhuman at math, meaning it’s now able to solve some of the very hard math problems that we rely on to keep online communications secure. Anthropic and OpenAI have both recently <a href="https://www.bbc.com/news/articles/ckreg03197ygo" target="_blank" rel="noopener">reported big cryptographic breakthroughs to the NSA</a>, which is <a href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/" target="_blank" rel="noopener">advising companies</a> to migrate to stronger types of encryption. </p><p>In this sort of situation, Bitcoin’s famed decentralization goes from being a big strength to being a big weakness. It’s <a href="https://bitcoinsuisse.com/uae/industry-blog/when-the-encryption-breaks" target="_blank" rel="noopener">technically possible</a> for Bitcoin to switch to a new, more secure system, but doing so requires complex coordination between a bunch of different actors who make up the Bitcoin community. A bank, on the other hand, can just make the decision and switch over very quickly. </p><p>But that’s not actually why I sold my Bitcoin. In fact, the current panic simply reminded me that I had been intending to sell a while ago. The fundamental reason I sold my Bitcoin is that holding the asset had become <em>boring</em>.<a href="#footnote-1" target="_blank" rel="noopener">1</a> </p><p>I bought Bitcoin back in 2017 for two basic reasons:</p><ol><li><p>I believed (correctly, as it turned out) that Bitcoin was experiencing a bubble, and I wanted to have the experience of buying into a bubble.<a href="#footnote-2" target="_blank" rel="noopener">2</a></p></li><li><p>I viewed the crypto ecosystem as essentially an unregulated imitation of the traditional financial system, and I believed (correctly, as it turned out) that people would <a href="https://www.noahpinion.blog/p/what-kind-of-financial-asset-is-bitcoin" target="_blank" rel="noopener">eventually find things to do</a> with unregulated finance, thus making Bitcoin more valuable.</p></li></ol><p>(Had I been paying attention, I would have bought Bitcoin much earlier for the exact same reasons, and made a lot more money than I did.)</p><p>By 2026, both of my reasons for holding Bitcoin had essentially exhausted themselves. Bitcoin had been through two or three bubble-and-crash cycles since I bought in, and I now knew what it was like to experience extreme asset volatility. And by 2026 it seemed likely that the potential use cases of the technology were mostly exhausted. The fun was over, it was time to sell. </p><p>Is this panic the beginning of the end for Bitcoin? I think that depends on what “the end” means. If you bought Bitcoin fifteen years ago, you’re still up by <a href="https://coinmarketcap.com/currencies/bitcoin/" target="_blank" rel="noopener">a multiple of over 400x</a>, and <a href="https://www.noahpinion.blog/p/i-think-bitcoin-has-room-for-one" target="_blank" rel="noopener">my instinct says</a> that Bitcoin will experience some more rises and falls. But — and this should not be taken as financial advice — I also suspect that its days of secular price appreciation are over. Which means that even if Bitcoin doesn’t go to zero in the next year or two, it’s as good a time as any for a retrospective on the cryptocurrency era.</p><p>The basic story of Bitcoin, I think, is not a happy one. The cryptocurrency was sold to people based on a fundamentally flawed narrative about macroeconomics and money. Cryptocurrency itself never found technological applications beyond regulatory arbitrage, crime, and corruption. And in the end, regular people who bought into the Bitcoin ecosystem late in the game ended up simply transferring their hard-earned life’s savings to people much richer than themselves.  </p><h4>The Bitcoin story was always based on bad economics</h4><p>People bought Bitcoin for lots of reasons. But especially early on, a lot of the people who got into Bitcoin were persuaded by a narrative about macroeconomics, money, and financial assets. That narrative went something like this: </p><p>“Fiat currency — the kind of money issued by governments — is inherently <em>inflationary</em>. Governments keep printing money, meaning that the value of your money keeps going down and down. The government is making you poorer every year! You were stuck in the government’s trap, until this awesome new technology called Bitcoin came along. Bitcoin has a naturally limited supply, like gold or diamonds. So it’s inherently <em>deflationary</em> — its value goes up and up every year, instead of down. Therefore everyone will switch to this new, better form of money. And you can get rich by buying some now, before the inevitable rush.”</p><p>I put that in quotes, but no one ever said that explicitly; it’s just an amalgamation of the story that Bitcoin enthusiasts were telling in 2013 or 2015. The narrative wove together a lot of older threads — libertarianism, “Austrian economics”, goldbug-ism, and so on. Among the educated, it took advantage of a faith in the superiority of engineers over government bureaucrats; among the working class, it leveraged anger over years of wage stagnation and the bursting of the housing bubble, as well as a general suspicion of tricksy bankers who take honest hard-working people’s money. </p><p>It was a remarkably powerful narrative. The problem was that <em>economically speaking, it was completely wrong</em>. Again and again over the years, I tried to explain<em> why</em> it was wrong:</p><p>In a nutshell, the basic reason why it was wrong is that <strong>the money you use to make payments is not the same as the assets you use to get richer over time</strong>. </p><p>A good form of money — a good “medium of exchange”, as economists call it — is something very <strong>low-risk</strong>. You want your cash not to fluctuate in value between the time you get your paycheck and the time you buy your groceries. </p><p>A good form of wealth — a good long-term “store of value” — is something very <strong>high-return</strong>. You want your wealth to be in something that tends to become more valuable over time, like stocks or housing. </p><p>Now here’s the problem: There’s this thing in economics called the <strong>risk-return tradeoff</strong>. Assets can’t be both low-risk and high-return for very long. If they are, people will pay higher prices for those assets until their expected return goes down. The Bitcoin narrative relied on the idea that Bitcoin itself would defy the basic law of financial gravity, forever — that it would continue to offer good financial returns and grow your wealth, at the same time that people used it to buy groceries and to pay salaries. </p><p>That was just never going to happen. In the real world, we use low-risk, low-return stuff like the U.S. dollar and the euro as our medium of exchange, while we keep our wealth locked up in high-risk, high-return stuff like Nvidia stock and four-bedroom houses. These two things were never going to become just one thing.  </p><p>Economists <a href="https://andolfatto.blogspot.com/2013/04/why-gold-and-bitcoin-make-lousy-money.html" target="_blank" rel="noopener">saw this very early on</a>, of course. There’s a reason nobody uses gold to pay for groceries these days — there are things that make much better forms of money. Even had Bitcoin become “digital gold”, it never would have become currency, because gold is something that you hoard instead of something you give away in exchange for pizza and beer. </p><p>But it was very hard to explain this economic logic to Bitcoin buyers, because they were <a href="https://www.noahpinion.blog/p/bitcoin-is-upending-the-world-of" target="_blank" rel="noopener">getting fabulously rich</a> from disbelieving it. As more and more people bought into the narrative, they drove the price of Bitcoin from a few dollars to thousands of dollars, and then to <em>tens</em> of thousands of dollars. That’s a 1000x return for people who bought in early. </p><p>Try saying “Ackshually, there’s a risk-return tradeoff, so Bitcoin will never be a real currency” in your nasal, smug economist-voice to a guy who just went from being broke and hopeless to owning a Ferrari in just a few years. Or to a guy who went from being a millionaire to being a billionaire. It doesn’t work. </p><p>Over the long term, though, what’s true is true, and the laws of financial gravity will eventually assert themselves whether people believe in them or not. Bitcoin was never adopted as a widespread means of payment. The only cryptocurrencies that <em>did</em> become somewhat widespread means of payments were stablecoins, who pegged their value to the good old U.S. dollar, by holding a bunch of U.S. dollar-denominated assets. In the end, fiat currency made good currency, and “digital gold” did not. </p><p>Anyway, this economic story was only one of two possible stories about Bitcoin’s long-term value. The other was a technological story, about crypto becoming the basis of a bunch of cool new technologies for contracting, payments, and so on. Unfortunately, that story <em>also </em>didn’t pan out, for totally different reasons. </p><h4>Crypto never found a killer app</h4></div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://www.noahpinion.blog/p/a-requiem-for-bitcoin" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
