@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>A Positive Average Daily Return Can Hide a Loss · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">A Positive Average Daily Return Can Hide a Loss</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/leveraged-etf-performance/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-08 · 1376 words</span>
+    </div>
+    <div class="body">
+Why This Matters to You
+
+
+
+<p class="wp-block-paragraph">XIV had a positive average daily return over the period in this study. It also collapsed in February 2018, losing about 95% in two weeks. Both statements are true, but why?</p>
+
+
+
+<p class="wp-block-paragraph">XIV was an exchange-traded note (ETN): a bank’s promise of a payment, not ownership of a fund. Its daily target ran opposite to short-term VIX futures, contracts tied to expectations about stock-market swings. It wasn’t a leveraged stock ETF, but like one, it reset to its daily target each day.</p>
+
+
+
+<p class="wp-block-paragraph">Chris Murray and Marco Sammon use XIV to show why an average daily return can mislead when judging leveraged exchange-traded funds (ETFs). These funds trade on exchanges and use borrowing or financial contracts to magnify daily gains and losses. A fund targeting twice a stock’s daily return adjusts its holdings each day to keep that target. It does not promise twice the stock’s return over a month or a year.</p>
+
+
+
+<p class="wp-block-paragraph">Key points:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Count the dollars.</strong> A positive average daily return does not mean an investment made money.</li>
+
+
+
+<li><strong>Daily is not long-term.</strong> Daily gains and losses can leave a leveraged fund above or below twice the return of the stock or index it tracks.</li>
+
+
+
+<li><strong>Your purchase date matters.</strong> Your result depends on when you added or withdrew money, not just the fund’s return since it opened.</li>
+</ul>
+
+
+
+The Most Important Chart
+
+
+
+<p class="wp-block-paragraph"><strong>XIV ETN: actual dollars versus an average repeated on paper</strong></p>
+
+
+
+<p class="wp-block-paragraph">The paper follows XIV from November 2011 through February 15, 2018. Start with the same dollar:</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tr><th><strong>What happened to an initial $1?</strong></th><th class="has-text-align-right" data-align="right"><strong>Ending value</strong></th></tr><tr><td>Apply the daily returns that actually happened</td><td class="has-text-align-right" data-align="right">$0.94</td></tr><tr><td>Repeat the simple average daily return every day (hypothetical, not money anyone earned)</td><td class="has-text-align-right" data-align="right">$40.25</td></tr></table></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Source: Murray and Sammon (2026), Figure 1 and Section 6.3. The second row is a hypothetical calculation, not an investor result.</em></p>
+
+
+
+<p class="wp-block-paragraph">The results are hypothetical results and are NOT an indicator of future results and do NOT represent returns that any investor actually attained. Indexes are unmanaged and do not reflect management or trading fees, and one cannot invest directly in an index.</p>
+
+
+
+<p class="wp-block-paragraph">To get the simple average daily return, add the daily percentage returns and divide by the number of days. For XIV, that average was positive: 0.234%. But your money does not earn the average each day. Each gain or loss hits the balance left by the previous day. That is compounding.</p>
+
+
+
+<p class="wp-block-paragraph">And the $0.94 hides a brutal ending. Using the paper’s rounded figures, that starting dollar had grown to about $19.42 by the end of January 2018. The roughly 95% loss from February 1 through February 15 hit that much larger balance, leaving just $0.94.</p>
+
+
+
+<p class="wp-block-paragraph">XIV had $1.86 billion in assets at the end of January. Assuming no net money entered or left during those two weeks, the authors estimate that investors lost about $1.77 billion.</p>
+
+
+
+<p class="wp-block-paragraph">A fund’s reported total return already accounts for the gains and losses along the way. The paper challenges a different calculation used in research: treating the average daily return as though you earned it every day. If you’re reviewing a backtest or a projection, check which calculation it uses.</p>
+
+
+
+Key Evidence
+
+
+
+<h3 id="h-100-becomes-99-98-even-with-no-fees" class="wp-block-heading">$100 becomes $99.98, even with no fees</h3>
+
+
+
+<p class="wp-block-paragraph">The simplest example starts with a stock going from $100 to $101 and back to $100. A hypothetical fund earns twice each day’s percentage return. It adjusts between days so the next day’s target is again twice the stock’s daily return.</p>
+
+
+
+<p class="wp-block-paragraph">The fund gains 2% on day one, then loses about 1.98% on day two. That loss hits the larger balance left after the gain. The fund finishes at about $99.98.</p>
+
+
+
+<p class="wp-block-paragraph">Replace those two returns with their simple average, and the calculation finishes at about $100.02 instead. The gap is tiny. But a loss has become an apparent gain without changing anything except the calculation.</p>
+
+
+
+<h3 id="h-a-21-stock-gain-can-become-44-not-42" class="wp-block-heading">$100 can become $144, not $142</h3>
+
+
+
+<p class="wp-block-paragraph">It’s tempting to conclude that the daily reset always hurts. It doesn’t.</p>
+
+
+
+<p class="wp-block-paragraph">Now start at $100 again and let the stock gain 10% on each of two days. It ends at $121, a 21% gain. The fund gains 20% each day and ends at $144. Doubling the stock’s $21 gain would give $142, so the fund ends $2 higher.</p>
+
+
+
+<p class="wp-block-paragraph">Both are no-fee, no-borrowing-cost examples from the paper, not actual fund results. Real costs matter. So does the possibility that a product closes after a large loss. The lesson is to follow the daily gains and losses, not simply double the stock’s full-period return.</p>
+
+
+
+<h3 id="h-ten-funds-a-4-9-billion-gap-between-two-paths" class="wp-block-heading">Ten funds: a $4.9 billion gap between two paths</h3>
+
+
+
+<p class="wp-block-paragraph">The authors also follow ten leveraged funds tied to Korean stocks and indexes, from January 2024 through September 1, 2026. Total investor gains since the start reached $34.8 billion on June 22, 2026. By September 1, that total had fallen to a $193 million loss. The calculation applies each day’s fund return to the money invested that day.</p>
+
+
+
+<p class="wp-block-paragraph">Here the authors use a different average from the one in the XIV example. They choose the constant daily rate that would give a buy-and-hold investor exactly the same ending balance as the actual fund. Then they ask what that smoother path would have meant for investors who added or withdrew money along the way.</p>
+
+
+
+<p class="wp-block-paragraph">The comparison keeps each fund’s starting money and the dates of deposits and withdrawals the same. Deposits use the same dollar amounts. Withdrawals remove the same percentage of the fund’s balance, so the dollar amounts can differ.</p>
+
+
+
+<p class="wp-block-paragraph">That hypothetical smooth path produces $4.711 billion in investor gains, versus the actual $193 million loss. The gap is about $4.9 billion. The funds’ beginning-to-end returns stayed the same; the way returns lined up with money coming and going did not.</p>
+
+
+
+<p class="wp-block-paragraph">This is not a clean measure of investor mistakes. It shows how daily gains and losses affected different amounts of money in these selected funds. It does not show that every investor lost money or that poor timing alone caused the losses.</p>
+
+
+
+How to Explain This to Clients
+
+
+
+<p class="wp-block-paragraph">Start with the account, not the average:</p>
+
+
+
+<ul class="wp-block-list">
+<li>What happened to a dollar held for the full period?</li>
+
+
+
+<li>How much did you gain or lose after accounting for money you added and withdrew?</li>
+
+
+
+<li>Are fund fees and borrowing costs included? What taxes or other costs remain?</li>
+
+
+
+<li>Could you live with the losses along the way?</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Someone who bought early and someone who bought near the top can have very different results. For background on the daily target, see <a href="https://alphaarchitect.com/leveraged-single-stock-etfs/" target="_blank" rel="noopener">our discussion of leveraged single-stock ETFs</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bottom line:</strong> Check what you earned on the money you invested, including when you added or withdrew it.</p>
+
+
+
+The Paper
+
+
+
+<p class="wp-block-paragraph">Chris Murray and Marco Sammon, “Measuring Longer-Horizon Leveraged ETF Performance.” SSRN working paper 7679821, author manuscript dated October 28, 2026.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Status:</strong> Working paper; not peer-reviewed. It is a separate note from the authors’ companion paper, <em>The Costs and Benefits of Leveraged ETFs</em>.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7679821" target="_blank" rel="noopener">Paper</a> · <a href="https://marcosammon.com/images/murray_sammon_note.pdf" target="_blank" rel="noopener">Author PDF</a> · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7133021" target="_blank" rel="noopener">Companion paper</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Abstract</strong> (the authors’ words):</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Many investors hold leveraged exchange-traded funds (LETFs) for more than one day. Because these products reset leverage daily, their longer-horizon returns need not equal the stated leverage multiple times the underlying return. We explain this gap using a return identity that separates what we call the convexity bonus, volatility drag, and product costs. We also discuss several common ways to measure LETF performance and highlight how these measures can produce misleading assessments of how real-world LETFs perform. We propose evaluating ex-post performance using realized terminal wealth, which measures how much invested wealth grew. For ex-ante analysis, we propose using expected log returns to quantify how fast capital compounds over time. We show that estimating expected cumulative return by compounding the historical arithmetic mean can rank investments backwards, report gains for funds that lose money, suggest that infinite leverage is optimal when expected returns exceed borrowing cost, and reward temporary price fluctuations that reduce LETF wealth. We argue that even if the distribution of daily returns is known by the econometrician, expected terminal wealth is sensitive to whether the model draws days independently or draws monthly or annual blocks of daily returns and can be driven by a small number of economically infeasible payouts.</p>
+</blockquote>
+<p><a href="https://alphaarchitect.com/leveraged-etf-performance/" target="_blank" rel="noopener">A Positive Average Daily Return Can Hide a Loss</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/leveraged-etf-performance/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
