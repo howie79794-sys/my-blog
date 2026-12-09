@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>The Price of Bond-Market Protection · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">The Price of Bond-Market Protection</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/government-bond-diversification/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-10 · 1308 words</span>
+    </div>
+    <div class="body">
+Why This Matters to You
+
+
+
+<p class="wp-block-paragraph">We like the idea of owning bonds that rise when stocks fall. We may be less enthusiastic about the price of that protection: a lower expected return.</p>
+
+
+
+<p class="wp-block-paragraph">Matteo Leombroni, Carolin Pflueger, and Adi Sunderam study that trade-off in a new working paper. Before 2000, 11-year U.S. Treasuries, bonds issued by the federal government, tended to move with stocks. Their estimated return over the next year was higher than a one-year Treasury’s. Around 2000, they started behaving more like protection, and their estimated return fell below that short-term alternative.</p>
+
+
+
+<p class="wp-block-paragraph">Key points:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Protection has a price.</strong> A bond that helps when stocks struggle may offer less expected return.</li>
+
+
+
+<li><strong>The job can change.</strong> A promise to repay does not guarantee that a bond will rise when stocks fall.</li>
+
+
+
+<li><strong>A past pattern is not a trading rule.</strong> The way a bond moved with stocks in the past did little to explain its actual extra return over the following year.</li>
+</ul>
+
+
+
+The Most Important Chart
+
+
+
+<p class="wp-block-paragraph">First, define <strong>extra return</strong>: the return from holding a longer-term bond for a year, minus what a one-year Treasury would return. A negative extra return means a lower return than that short-term alternative. It does not necessarily mean a loss of money.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The price of protection: the 11-year Treasury before and after 2000</strong></p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tr><th><strong>Period</strong></th><th><strong>How the bond tended to move relative to stocks</strong></th><th><strong>Estimated extra return over the next year</strong></th></tr><tr><td>Before 2000</td><td>Same direction: added stock-market risk</td><td>Positive</td></tr><tr><td>After the change around 2000, especially the 2010s</td><td>Opposite direction: offered protection</td><td>Negative</td></tr></table></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Source: Figure 1, Panel A. This is the broad pattern, not every month. Estimated extra returns fluctuated around zero during the financial crisis and its aftermath. They turned positive again in 2023 and early 2024 as bond risk rose. These are estimates, not actual returns or odds of protection.</em></p>
+
+
+
+<p class="wp-block-paragraph">The authors’ reading: investors accepted less expected return than a one-year Treasury offered when longer bonds looked more helpful against stock-market losses. That is a price for insurance, even though it does not appear as a fee on a statement.</p>
+
+
+
+Key Evidence
+
+
+
+<p class="wp-block-paragraph">The U.S. study covers forecasts from January 1988 through March 2024 and the investment results that followed, through March 2025. It follows Treasuries with 3, 6, and 11 years left until repayment.</p>
+
+
+
+<p class="wp-block-paragraph">The authors build their return estimates from current bond yields and professional forecasts of future yields. A <strong>yield</strong> expresses a bond’s promised payments as an annual return at its current price. It is not necessarily what you earn if you sell earlier. The link between how bonds moved with stocks and their estimated extra returns came from market yields <strong>rather than</strong> forecasters’ expectations of future yields.</p>
+
+
+
+<h3 id="h-44-versus-2-expected-returns-are-not-money-in-hand" class="wp-block-heading">44% versus 2%: expected returns are not money in hand</h3>
+
+
+
+<p class="wp-block-paragraph">The authors measure how stock-like a bond has been using the previous five years of monthly returns. They call this <strong>bond–stock beta</strong>. It estimates how much bond returns tend to move when stock returns move, after subtracting short-term safe returns. Positive means the same direction; negative means the opposite. A positive or negative beta is no guarantee about the next selloff.</p>
+
+
+
+<p class="wp-block-paragraph">One test compares the bond’s past stock-market link with estimated extra returns. The other compares it with the actual extra returns that followed. Each test asks how well it can explain differences in returns across months and bonds. Both tests allow bonds with different repayment dates to have different average returns.</p>
+
+
+
+<figure class="wp-block-table"><table class="has-fixed-layout"><tr><th><strong>Returns the test tries to explain</strong></th><th class="has-text-align-right" data-align="right"><strong>Share of historical differences accounted for</strong></th></tr><tr><td>Estimated extra returns</td><td class="has-text-align-right" data-align="right">44%</td></tr><tr><td>Actual extra returns that followed</td><td class="has-text-align-right" data-align="right">2%</td></tr></table></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Source: Table II, column 2, and Table VII, column 1. These percentages describe how well the tests fit historical data. They are not investment returns, forecast accuracy, or the odds that bonds protect you.</em></p>
+
+
+
+<p class="wp-block-paragraph">The authors found a clear link between a bond’s past stock-market behavior and its estimated extra return. They could not confidently tell whether that past stock-market behavior was related to the following year’s actual extra return. The estimated extra returns themselves did contain information about later returns in this sample. The weak result concerns using past stock-market behavior alone.</p>
+
+
+
+<p class="wp-block-paragraph">Unexpected changes in long-term yields help explain the gap between estimated and actual extra returns. After the fact, the authors subtract the effect of those surprises on returns. The link with the bond’s past stock-market behavior comes back, largely because of how returns are calculated.</p>
+
+
+
+<p class="wp-block-paragraph">In some U.S. tests, the link with actual extra returns becomes clearer after the authors account for surprises in short-term rates, growth, and inflation. In those particular tests, the estimated size of the link stays similar when the authors measure stock-market behavior differently. But those measurement choices change how sure they can be that there is a link.</p>
+
+
+
+<p class="wp-block-paragraph">These tests help explain what happened after the fact. None of us could have known those surprises in advance, so this is not a timing tool.</p>
+
+
+
+<h3 id="h-twelve-countries-the-same-pricing-idea-messier-actual-results" class="wp-block-heading">Twelve countries: the same pricing idea, messier actual results</h3>
+
+
+
+<p class="wp-block-paragraph">The international study covers twelve developed countries, including the U.S., from September 1989 through December 2024. Some countries have shorter records.</p>
+
+
+
+<p class="wp-block-paragraph">Within each country, estimated extra returns tended to be higher in periods when bond–stock beta was higher. The evidence is stronger in some countries than others. That supports the idea that investors require more return when bonds add stock-market risk.</p>
+
+
+
+<p class="wp-block-paragraph">Across the twelve countries, a bond’s past sensitivity to stocks, on its own, had little power to explain its realized extra return over the following year. A positive relationship emerged after the authors accounted for unexpected changes in short-term rates. When they also included growth and inflation surprises, the estimate remained positive, but the evidence was less conclusive. Removing the effect of unexpected long-term yield changes on returns restores a strong link, largely because of how returns are calculated.</p>
+
+
+
+How to Explain This to Clients
+
+
+
+<p class="wp-block-paragraph">Give each bond holding a job description:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Money needed on a known date:</strong> match the repayment date and consider whether the borrower can pay.</li>
+
+
+
+<li><strong>Money you may need earlier:</strong> consider the loss if you must sell after the price falls.</li>
+
+
+
+<li><strong>Protection against falling stocks:</strong> look at how the bond has moved with stocks and what expected return you are giving up for that protection.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">A 2016 guest post on our blog looked at whether Treasuries deliver <a href="https://alphaarchitect.com/will-bonds-deliver-crisis-alpha-in-the-next-crisis/" target="_blank" rel="noopener">“crisis alpha”</a>, and the answer was mixed. This paper helps explain the price of that insurance.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bottom line:</strong> Know what job your bonds are doing and what you are giving up to get it. Getting repaid is not the same as getting stock-market protection.</p>
+
+
+
+The Paper
+
+
+
+<p class="wp-block-paragraph">Matteo Leombroni, Carolin Pflueger and Adi Sunderam, “Risk and Return in Government Bonds.” NBER Working Paper 35973, October 2026. DOI: 10.3386/w35973.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Status:</strong> Working paper; not peer-reviewed.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.nber.org/papers/w35973" target="_blank" rel="noopener">Paper</a> · <a href="https://www.nber.org/system/files/working_papers/w35973/w35973.pdf" target="_blank" rel="noopener">PDF via NBER</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Abstract</strong> (the authors’ words):</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Does the compensation investors require for holding government bonds vary with their risk? We measure expected excess returns using market yields and professional forecasts of future yields, showing that they are tightly linked to a standard measure of risk: bonds’ betas with respect to the stock market. In a month-by-maturity panel of U. S. Treasuries from 1988 to 2024, the correlation between expected excess returns and bond–stock betas is 67%. The correlation is driven by variation in market yields rather than forecasters’ expectations. The relationship between realized excess returns and betas is weak in a univariate regression, but it becomes economically large and significant when we control for monetary-policy and macroeconomic forecast errors. Similar results obtain in an international panel of developed countries from 1989 to 2024. Our findings suggest that variation in risk premia driven by changing bond risk accounts for more than half of both the decline in U.S. long-term bond yields since the mid-1980s and their increase since 2020.</p>
+</blockquote>
+<p><a href="https://alphaarchitect.com/government-bond-diversification/" target="_blank" rel="noopener">The Price of Bond-Market Protection</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/government-bond-diversification/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
