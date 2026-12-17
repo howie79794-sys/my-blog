@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>America, the adaptable nation · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>宏观 · 科技 · 中国观察</div>
+    <h1 class="title">America, the adaptable nation</h1>
+    <div class="byline">
+      <span class="author">诺亚·史密斯</span><span class="dot">◆</span>
+      <span class="src"><a href="https://www.noahpinion.blog/p/america-the-adaptable-nation" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-17 · 713 words</span>
+    </div>
+    <div class="body"><figure><a href="https://substackcdn.com/image/fetch/$s_!3mPR!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F618ab01f-4279-4c67-bf86-5a8a1b28f88a_887x631.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!3mPR!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F618ab01f-4279-4c67-bf86-5a8a1b28f88a_887x631.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Photo by <a href="https://unsplash.com/@ackley5?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Jeff Ackley</a> on <a href="https://unsplash.com/photos/silhouette-of-statue-of-liberty-during-sunset-JxN2UqJSIag?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target="_blank" rel="noopener">Unsplash</a></figcaption></figure><p><em>“They saw that they were wrong, they admitted their mistake, they came up with a new idea.” — Goto Dengo, “Cryptonomicon”</em></p><p>Among other things, this blog is known for its optimism about the United States of America. When I was a kid in the 1990s, predicting prosperity, political stability, social health, and technological dominance for the U.S. would probably have been viewed as trite, or at least as boring conventional wisdom. But in the mid-2020s, it’s positively contrarian. </p><p>Recall that since the turn of the century, we’ve been through two disputed presidential elections, 9/11, the War on Terror, a series of costly and fruitless wars in the Middle East, the 2008 financial crisis, the Great Recession, the Covid pandemic, two years of high inflation, a decade of unrest, and not one but <em>two</em> elections of Donald J. Trump. That’s a lot of big negative shocks, all in a row, and they happened during the meteoric rise of <a href="https://www.noahpinion.blog/p/will-this-be-the-chinese-century" target="_blank" rel="noopener">America’s most spectacular rival</a>. </p><p>And yet I stubbornly keep writing posts about how the U.S. is actually in pretty good shape:</p><p>I think it’s time for another one of these, because over the past six months or so, I’ve become increasingly optimistic that the U.S. is going to outperform.</p><p>A year ago, optimism about the U.S. was still <em>deeply</em> contrarian; in late 2025, a majority of Americans said <a href="https://www.pewresearch.org/2026/06/12/on-the-countrys-250th-anniversary-the-american-people-are-in-a-sour-mood/?utm_source=chatgpt.com" target="_blank" rel="noopener">our best years were behind us</a>. And that <em>might</em> still be the prevailing attitude as of the end of 2026. If you look at tracking polls on the direction of the country, pessimism is trending up:</p><figure><a href="https://substackcdn.com/image/fetch/$s_!ZYaX!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9fb6e8a0-d989-4d14-a2ca-48a83e1b949d_1262x673.png" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!ZYaX!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9fb6e8a0-d989-4d14-a2ca-48a83e1b949d_1262x673.png" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Source: <a href="https://yougov.com/en-us/trackers/direction-of-the-united-states" target="_blank" rel="noopener">YouGov</a></figcaption></figure><p>But if you squint, you can see some green shoots starting to form. Compared to 2023, more Americans now predict that the country will be both economically stronger and politically united by mid-century:</p><figure><a href="https://substackcdn.com/image/fetch/$s_!Nqvj!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3c2ca82f-7b2c-4da2-a790-0bd92b233c31_620x994.png" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!Nqvj!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3c2ca82f-7b2c-4da2-a790-0bd92b233c31_620x994.png" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Source: <a href="https://www.pewresearch.org/2026/06/12/on-the-countrys-250th-anniversary-the-american-people-are-in-a-sour-mood/?utm_source=chatgpt.com" target="_blank" rel="noopener">Pew</a></figcaption></figure><p>And on <a href="https://apnorc.org/wp-content/uploads/2026/12/AP.NORC_.-Nov-Dec-2026-Topline-.pdf" target="_blank" rel="noopener">the most recent AP poll</a>, 56% of Americans said they thought next year would be better, up from 33% a year ago. (I suspect the midterm elections had an effect here.)</p><p>As for me, over the past year, my own conviction that the U.S. is on the upswing has grown; being optimistic feels less like looking for silver linings, and more like being the bearer of good news. And I’m not the only one; various friends of mine have started cautiously saying similar things.</p><p>I’d actually put it in slightly more general terms than Arpit. There are four big tailwinds for the U.S. right now:</p><ol><li><p>The advent of AI is set to change everything about how economies work, and America looks set to master this technological revolution first.</p></li><li><p>U.S. politics is finally beginning to reject the “populist” extremism that prevailed in the previous decade.</p></li><li><p>The American populace is finally becoming healthier, reversing decades of negative trends.</p></li><li><p>China, America’s great rival, is beginning to fumble its rise.</p></li></ol><p>But if you look at these four trends, they all really come down to one thing: <em>adaptability</em>. </p><p>As I mentioned, the U.S. has been hit with an incredible series of negative shocks over the past quarter century — political, social, economic, and geopolitical. But I believe we’re <em>adapting </em>to those shocks. We’re learning to deal with the toxic divisiveness of social media — and perhaps also with the negative mental health consequences. We’re learning to deal with the ubiquitous availability of cheap unhealthy food and cheap addictive drugs. We’re seizing on the opportunity of AI very quickly, and although we’re grumbling about the social changes it’s going to require, we’re getting out in front of that challenge as well. And while we’re doing this, China’s rigid, less adaptable political and economic systems are starting to crack under the strain of rapid change. </p><p>To be clear, I don’t think that this adaptability is some magical infinite reservoir of effectiveness that lets us always just wave our hands and assume America will inevitably be fine. It is not. Adapting is difficult and wrenching; it takes a lot of thought and a lot of arguing and a lot of missteps. We — you and I — are not sitting on the sidelines of America’s adaptive process. We <em>are </em>that process. But slowly, we can see the process starting to work.</p><h4>America is best positioned to master the age of AI</h4></div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://www.noahpinion.blog/p/america-the-adaptable-nation" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
