@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Investors Hate Tail Risk Beta…Thanks Captain Obvious · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="dropcap">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">Investors Hate Tail Risk Beta…Thanks Captain Obvious</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/tail-beta-fund-flows-once-bitten-twice-shy/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-17 · 1521 words</span>
+    </div>
+    <div class="body">
+Why This Matters to You
+
+
+
+<p class="wp-block-paragraph">Fund investors chase past returns. Old news. But do they also steer money away from funds most exposed to market-wide crash days?</p>
+
+
+
+<p class="wp-block-paragraph">Yong Chen and Wenting Dai test this idea on 30 years of US fund flows, plus household brokerage accounts and funds abroad.</p>
+
+
+
+<p class="wp-block-paragraph">Their verdict: yes, flows are “negatively sensitive to the left-tail behavior of fund returns,” but flows driven by tail behavior “do not contain predictive information for future fund performance.”</p>
+
+
+
+<p class="wp-block-paragraph">The result probably isn’t surprising to most but it is still good to see the data. Moreover, this is an important talking point for advisors investing in high tail risk beta funds.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Key points:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Crash-day exposure goes with weaker flows.</strong> In US active equity funds from 1991 to 2020, funds in the top tail-beta decile drew about 1.4 percentage points a month less new money than funds in the bottom decile, and about 0.9 to 1.0 points less after controlling for lagged flows and recent performance.</li>
+
+
+
+<li><strong>Once bitten, twice shy.</strong> In 1991–1996 brokerage data, the pattern came from households that had recently held a high-tail-beta fund in a down-market month. They then put less money into any high-tail-beta fund.</li>
+
+
+
+<li><strong>Tail-driven flows didn’t pick better funds.</strong> The part of flows tied to tail beta did not predict future five-factor alpha at 1, 3 or 12 months; the rest of flows did. The test is future fund alpha, so it doesn’t show that leaving these funds was costly or that staying was better.</li>
+</ul>
+
+
+
+The Most Important Chart
+
+
+
+<p class="wp-block-paragraph">Two definitions first.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Tail beta</strong> (Kelly and Jiang, 2014) measures a fund’s return comovement with market-wide tail conditions. Each month, the authors construct a common tail factor using stock daily returns below a pooled 5th-percentile threshold. They estimate each fund’s loading using a backward-looking 60-month regression that also includes conventional risk factors. Tail beta is distinct from the fund’s own worst loss or drawdown. The analysis does not assume investors calculate it; the authors suggest related return experiences may influence their choices.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Flow</strong> is net new money as a percent of fund assets, after stripping out the fund’s own return. The average fund in the sample had a monthly flow of −0.20% (median −0.60%).</p>
+
+
+
+<figure class="wp-block-image size-full"><img src="https://alphaarchitect.com/wp-content/uploads/2026/11/chen-dai-tail-beta-deciles-1200x630-1.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph"><em>Source: Chen and Dai (2026), Review of Finance, Table 2 Panel B, column 1. Author manuscript dated October 8, 2026. Recreated by Alpha Architect.</em></p>
+
+
+
+<p class="wp-block-paragraph">Each bar is the gap in next-month flow versus the bottom tail-beta decile, with controls for fund size, expense ratio and loads. The gap widens at every step, from −0.28 points a month in decile 2 to −1.43 in the top decile. Add lagged flow and five-factor alpha as controls (column 4), and the top-decile gap is −1.01 points a month.</p>
+
+
+
+Key Evidence
+
+
+
+<p class="wp-block-paragraph">The core sample is 3,587 US active domestic equity mutual funds from January 1991 to December 2020. The authors then repeat the test in a discount broker’s household accounts (1991–1996), in funds from the six G7 countries outside the US (1995–2015), in retail and institutional share classes (2001–2020) and in separately managed accounts.</p>
+
+
+
+<h3 id="h-0-27-points-a-month-the-baseline-link" class="wp-block-heading">0.27 points a month: the baseline link</h3>
+
+
+
+<p class="wp-block-paragraph">A one-standard-deviation higher tail beta went with 0.27 percentage points lower next-month flow (t-statistic 7.52), or about 3.25% of assets a year in flows by the authors’ count. The estimate is −0.27 with lagged flow and CAPM alpha as controls and −0.16 with lagged flow and five-factor alpha.</p>
+
+
+
+<p class="wp-block-paragraph">The negative relation holds across 36- and 48-month estimation windows, other alpha models, fund fixed effects, Fama–MacBeth regressions, macro controls and alternative downside measures such as a Morningstar rating drop of two or more stars, maximum drawdown and downside volatility. Index funds show no significant relation, and neither does right-tail beta. Controlling for Morningstar ratings, five-year average performance and volatility roughly halves the coefficient (−0.07 to −0.14), though it stays significant at the 1% level. And the average hides a lot of variation: the month-by-month coefficient swings widely and is positive in many months.</p>
+
+
+
+<h3 id="h-0-105-in-households-0-072-abroad-not-just-a-us-fund-data-quirk" class="wp-block-heading">−0.105 in households, −0.072 abroad: not just a US fund-data quirk</h3>
+
+
+
+<p class="wp-block-paragraph">The brokerage database covered about 78,000 households from January 1991 through November 1996; 32,199 held mutual funds for at least one month. In the household-fund analysis, a one-standard-deviation higher tail beta was associated with 0.096 to 0.105 percentage points lower subsequent monthly flow, significant at the 5% level. Adding month fixed effects gives −0.047 to −0.073, significant at 1%. In G7 funds outside the US, the estimate was −0.072 (1% level) without lagged flow or performance controls and −0.063 to −0.067 (5% level) with them.</p>
+
+
+
+<h3 id="h-0-125-once-bitten-twice-shy" class="wp-block-heading">−0.125: once bitten, twice shy</h3>
+
+
+
+<p class="wp-block-paragraph">The authors call a household “bitten” if, in the past 36 months, it held a top-decile tail-beta fund in a month when the stock market fell. The tail-beta slope was 0.125 to 0.140 percentage points more negative for bitten households than for other households; this difference was significant at 1%. The slope for households without that experience was close to zero and statistically insignificant. The authors add that past tail losses are “not a reliable predictor of future tail losses.”</p>
+
+
+
+<p class="wp-block-paragraph">Memory fades. For episodes in the last 18 months, the slope was an additional 0.080 to 0.108 percentage points more negative (5% level); for episodes 19 to 36 months back, the difference was insignificant. In US funds, tail beta from the last five years mattered (−0.16 to −0.23) and tail beta from six to ten years back did not. Households reporting “extensive” or “high” investing experience showed a stronger negative flow–tail-beta relation: their slopes were an additional 0.061 to 0.063 percentage points more negative than those of other households.</p>
+
+
+
+<h3 id="h-0-15-to-0-21-at-covid-s-onset-stress-sharpens-the-link" class="wp-block-heading">−0.15 to −0.21 at COVID’s onset: stress sharpens the link</h3>
+
+
+
+<p class="wp-block-paragraph">In the top tenth of months by number of terrorist attacks, the extra tail-beta effect was −0.074 to −0.094 points. In February and March 2020, it was −0.149 to −0.213, which the authors call “a sharp increase.” Their reading is that stressful events cue memories of past losses.</p>
+
+
+
+<h3 id="h-retail-0-06-to-0-09-institutional-not-significant" class="wp-block-heading">Retail −0.06 to −0.09, institutional not significant</h3>
+
+
+
+<p class="wp-block-paragraph">Retail share classes showed a tail-beta coefficient of −0.062 to −0.088 (1% level). Institutional classes showed −0.035 to −0.064, not statistically significant. The formal retail-minus-institutional difference for mutual funds is significant only at the 10% level. In separately managed accounts, measured quarterly, the gap is clearer: the difference is significant at 5%.</p>
+
+
+
+<h3 id="h-0-006-0-009-0-009-tail-driven-flows-don-t-predict-alpha" class="wp-block-heading">0.006, 0.009, 0.009: tail-driven flows don’t predict alpha</h3>
+
+
+
+<p class="wp-block-paragraph">In the authors’ tests, the part of fund flows explained by tail beta did not predict funds’ future five-factor alpha over the next 1, 3 or 12 months; the coefficients are small and statistically insignificant. The rest of fund flows did predict higher future alpha (coefficients 0.014, 0.019 and 0.041, all at 1%), which the authors tie to the “smart money” effect. This is a test of future fund alpha, not of what happened to the investors who moved.</p>
+
+
+
+How to Explain This to Clients
+
+
+
+<p class="wp-block-paragraph">Discuss how a fund has behaved during market stress before allocating, and revisit expectations after stressful periods. In this sample, households classified as having prior tail-loss experience showed a stronger negative relation between fund tail beta and subsequent flows. Separately, tail-beta-related flows showed no statistically significant relation to future fund alpha.</p>
+
+
+
+<p class="wp-block-paragraph">A simple script: “Every equity fund has crash days. Before we invest, here’s how this one has tended to behave when the whole market sells off. If it does that again, the question is whether anything about the fund has changed, not whether the drop felt bad.”</p>
+
+
+
+<p class="wp-block-paragraph">For more on what fund investors respond to, see our summary of <a href="https://alphaarchitect.com/what-do-mutual-fund-investors-really-care-about/" target="_blank" rel="noopener">what mutual fund investors really care about</a>. For why a painful drawdown alone says little about a strategy, see <a href="https://alphaarchitect.com/even-great-investments-experience-massive-drawdowns/" target="_blank" rel="noopener">even great investments experience massive drawdowns</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bottom line:</strong> Higher tail beta was associated with lower subsequent flows in the sampled active equity funds. Household evidence is consistent with an experience-based explanation. Tail-beta-related flows did not significantly predict future fund alpha; the study does not establish whether investors benefited from switching funds.</p>
+
+
+
+The Paper
+
+
+
+<p class="wp-block-paragraph">Yong Chen (Mays Business School, Texas A&M University) and Wenting Dai (School of Finance, Nankai University), “Shadow of Loss: Mutual Fund Tail Behavior and Investor Flows.” Review of Finance, advance article published online November 30, 2026.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Status:</strong> Peer-reviewed. Our numbers come from the authors’ accepted manuscript dated October 8, 2026 (SSRN 3709082).</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://doi.org/10.1093/rof/rfag060" target="_blank" rel="noopener">Journal version</a> · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3709082" target="_blank" rel="noopener">Working paper (SSRN 3709082)</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Abstract</strong> (the authors’ words, accepted manuscript version):</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">We document that mutual fund flows are negatively sensitive to the left-tail behavior of fund returns, even after controlling for conventional measures of fund performance and characteristics. Beyond US mutual funds, we find consistent patterns in individual households, non-US mutual funds, and separately managed accounts. Further analyses reveal that the sensitivity of fund flows to tail behavior is particularly pronounced among investors with prior tail loss experiences, following recent tail episodes, during periods of stress, and among retail rather than institutional investors. Finally, flows driven by tail behavior do not contain predictive information for future fund performance. Overall, these findings suggest that fund investors incorporate their investment experiences when making fund choices.</p>
+</blockquote>
+<p><a href="https://alphaarchitect.com/tail-beta-fund-flows-once-bitten-twice-shy/" target="_blank" rel="noopener">Investors Hate Tail Risk Beta…Thanks Captain Obvious</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/tail-beta-fund-flows-once-bitten-twice-shy/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
