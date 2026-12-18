@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Can Volatility Management Tame Momentum Crashes? Evidence from Developed and Emerging Markets · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="dropcap">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">Can Volatility Management Tame Momentum Crashes? Evidence from Developed and Emerging Markets</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/volatility-management-momentum-crashes/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-19 · 1582 words</span>
+    </div>
+    <div class="body">
+<p class="wp-block-paragraph">Momentum is one of the most persistent anomalies in finance, and one of the hardest to hold because while buying recent winners and selling recent losers has produced a premium across time periods, regions and asset classes, the premium comes with a nasty left tail—long stretches of steady gains can be wiped out in a few months. Xuan Feng, Linghan Huang and Yu Su, authors of the October 2026 study “<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7612298" target="_blank" rel="noopener">Revisiting Momentum Crashes: Volatility Timing across Developed and Emerging Markets</a>,” revisit this problem using data through April 2026. They ask: can simple, fully ex-ante rules reduce momentum’s crash risk in both developed and emerging markets?</p>
+
+
+
+<strong>What the Authors Examined</strong>
+
+
+
+<p class="wp-block-paragraph">The study uses monthly factor returns from the <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html" target="_blank" rel="noopener">Kenneth French Data Library</a> for developed and emerging markets. The momentum series (winners minus losers, or WML) begins in November 1990 for developed markets and January 1990 for emerging markets. Both run through April 2026.</p>
+
+
+
+<p class="wp-block-paragraph">The paper separates three questions that are often blended together:</p>
+
+
+
+<ol class="wp-block-list">
+<li>How do next month’s momentum returns relate to lagged market conditions, specifically whether the market fell over the prior 24 months (a “bear state”) and how volatile it was over the prior 12 months?</li>
+
+<li>Do those same variables help identify the probability of a crash, defined as a month in the worst 5% of WML returns?</li>
+
+<li>Do simple volatility-scaling rules improve downside outcomes when every input, including the scaling constant, uses only information available at the time?</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">Many volatility-timing studies normalize their strategies using the full sample, which quietly uses future information. Here the scaling constant is updated each month using only past data, leverage is capped at three times, and the cap is fixed in advance for both markets and all subperiods. The authors also test a more complex “dynamic” rule that each month forecasts momentum’s return from prior market decline and volatility, then sizes the position by that forecast.</p>
+
+
+
+<strong>Key Findings</strong>
+
+
+
+<p class="wp-block-paragraph"><strong>Momentum is profitable but crash-prone in both markets.</strong> Developed-market WML returned 6.85% annually with a Sharpe ratio of 0.53 and a maximum drawdown of 43.6%. Emerging-market WML returned 10.24% with a Sharpe ratio of 0.98 and a maximum drawdown of 37.3%. Both series show <a href="https://en.wikipedia.org/wiki/Skewness" target="_blank" rel="noopener">skewness</a> near -1. After controlling for the five Fama-French factors (market [beta], size, value, investment, and profitability) annualized alphas are about 8.5% (developed) and 9.9% (emerging), both strongly significant.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Drawdowns of static developed and emerging momentum portfolios.</strong></p>
+
+
+
+<figure class="wp-block-image size-full"><img src="https://alphaarchitect.com/wp-content/uploads/2026/11/feng-huang-su-momentum-drawdowns.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="has-text-align-center wp-block-paragraph"><em>The results are hypothetical results and are NOT an indicator of future results and do NOT represent returns that any investor actually attained. Indexes are unmanaged and do not reflect management or trading fees, and one cannot invest directly in an index.</em></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Crashes arrive during rebounds.</strong> The worst developed-market month was April 2009, when WML lost 24.3% as the market rose 11.4% following a 24-month decline of about 44%. Emerging-market WML lost roughly 14% in both April and May 2009 while that market gained 17% to 18% per month. This is the mechanism <a href="https://alphaarchitect.com/risk-of-momentum-crashes/" target="_blank" rel="noopener">Daniel and Moskowitz</a> described: losers are high-beta after a market decline, so a sharp recovery hurts the short leg.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bear states raise crash frequency, especially in developed markets.</strong> A 5% tail event occurred in 16.7% of developed-market months following a bear state, versus 3.0% otherwise. In emerging markets, the comparison was 8.6% versus 2.6%. The bear-state-times-volatility interaction was significantly negative for developed-market momentum returns, but statistically imprecise for emerging markets. In emerging markets, the same-month rebound effect was the stronger result.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The predictive evidence is fragile.</strong> The regressions explain little, with adjusted R² of about 4%. The developed-market interaction was concentrated in the pre-2008 sample (-3.12, t = -2.74) and nearly disappeared after 2010 (-0.23, insignificant). It also vanished when volatility was measured over 24 months instead of 12. Under a stricter crash definition using only a rolling 60-month threshold, the signs on the bear and interaction coefficients changed. The authors are explicit that these results should not be read as a stable forecasting law.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Simple volatility management cut risk sharply.</strong> In developed markets, scaling by lagged momentum variance left the mean return roughly unchanged (6.52% versus 6.85%) but cut volatility from 12.85% to 7.54%. The Sharpe ratio rose from 0.53 to 0.87, maximum drawdown fell from 43.6% to 10.7%, and skewness flipped from -0.93 to +0.93. In emerging markets, the Sharpe ratio rose from 0.98 to 1.29 and maximum drawdown fell from 37.3% to 15.5%, though much of that gain came from higher average return (15.65% versus 10.24%) alongside slightly higher volatility.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The more complex rule did not win.</strong> The dynamic strategy, which forecasts momentum returns from market conditions, had a lower Sharpe ratio than simple volatility scaling in developed markets (0.82 versus 0.87) and a much deeper drawdown (-26.2% versus -10.7%). In emerging markets, it was close on Sharpe (1.22 versus 1.29), with a slightly smaller maximum drawdown.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>The benefits faded after 2010.</strong> In developed markets before 2008, volatility management lifted the Sharpe ratio from 0.72 to 1.12. After 2010 the improvement was marginal, from 0.67 to 0.72, and the mean return fell. In emerging markets after 2010, static momentum had the best Sharpe ratio of the three approaches (1.36 versus 1.29 for volatility-managed and 1.21 for dynamic). Drawdowns still improved, but only modestly for the volatility-managed version (-14.5% to -12.9%).</p>
+
+
+
+<p class="has-text-align-center wp-block-paragraph"><em>The results are hypothetical results and are NOT an indicator of future results and do NOT represent returns that any investor actually attained. Indexes are unmanaged and do not reflect management or trading fees, and one cannot invest directly in an index.</em></p>
+
+
+
+<strong>Key Takeaways</strong>
+
+
+
+<ul class="wp-block-list">
+<li>Momentum’s crash risk is real and tends to appear when markets rebound after a prolonged decline, not during the panic itself.</li>
+
+<li><a href="https://alphaarchitect.com/the-performance-of-volatility-managed-portfolios/" target="_blank" rel="noopener">Volatility scaling</a> works mainly as a risk-control device. In developed markets it reduced tail risk with little change in the average return (6.52% versus 6.85%). It should not be treated as a source of extra return.</li>
+
+<li>A simple rule beat a more elaborate one.</li>
+
+<li>The evidence for forecasting crashes from market state is specification-sensitive and weaker in recent data. Investors should be wary of any strategy that depends on that relationship staying stable.</li>
+
+<li>All results are gross of trading costs, financing costs, taxes and shorting constraints. Frictions are likely to be larger in <a href="https://alphaarchitect.com/momentum-emerging-markets/" target="_blank" rel="noopener">emerging markets</a>, so the 15.65% managed emerging-market return should not be read as an achievable net return. Rescaling positions every month also adds turnover that the paper does not charge for.</li>
+
+<li>The authors recommend treating volatility management as one input into a risk-governance process, with periodic review, rather than a permanent rule.</li>
+</ul>
+
+
+
+<strong>Implications for Market Efficiency</strong>
+
+
+
+<p class="wp-block-paragraph">The results touch the efficiency debate in several ways.</p>
+
+
+
+<p class="wp-block-paragraph">First, the momentum premium survives standard risk controls. Alphas of roughly 8.5% to 9.9% against the five-factor model, with t-statistics above 3.6, are hard to explain with the usual factors. The paper does not take a side between behavioral explanations (underreaction, gradual information diffusion) and risk-based ones (time-varying expected returns, business-cycle exposure) and notes the two need not be exclusive. The severe negative skewness and the clustering of losses in rebound months are consistent with the risk story, since a premium that pays off in most months and collapses in a few is the kind investors may demand compensation to hold.</p>
+
+
+
+<p class="wp-block-paragraph">Second, the fragility of crash prediction is what an efficient market would suggest. If lagged market states reliably forecast momentum’s worst months, investors could exploit that, and the relationship would erode. The weak post-2010 evidence is consistent with that, though the authors correctly note the data cannot identify the cause. Greater awareness of crashes, broader volatility targeting and the institutionalization of factor investing are all possible explanations.</p>
+
+
+
+<p class="wp-block-paragraph">Third, the volatility-management result sits uncomfortably with a pure risk-premium view. If the momentum premium were compensation for crash risk, reducing crash exposure by 70% with little change in the average return would be surprising. In developed markets, that is what the full-sample result shows. The gains in this paper are concentrated before 2008, mostly disappear after 2010 in emerging markets, and exclude transaction costs. The evidence is therefore more consistent with a time-varying pattern, possibly partly arbitraged, than with a persistent free lunch.</p>
+
+
+
+<p class="wp-block-paragraph">Fourth, limits to arbitrage remain relevant. Momentum is costly to implement, particularly on the short side and in less liquid markets, which is where the strongest gross results appear. The emerging-market premium that looks most attractive is also the one most likely to be eroded by costs and capacity constraints.</p>
+
+
+
+<strong>Bottom Line</strong>
+
+
+
+<p class="wp-block-paragraph">The paper does not claim to have found a new anomaly or a reliable crash-forecasting tool. Its contribution is a transparent test showing that momentum’s crash risk is state-dependent, that simple volatility scaling reduces it, and that neither the predictability nor the benefit of scaling is stable over time. For investors, the practical lesson is to size momentum exposure with its crash risk in mind, favor simple rules over complex ones, and be skeptical of gross backtests that ignore implementation costs.</p>
+
+
+
+<p class="wp-block-paragraph"><em>Larry Swedroe is the author or co-author of 18 books on investing, including his latest</em> <a href="https://www.amazon.com/Enrich-Your-Future-Successful-Investing/dp/1394245440" target="_blank" rel="noopener"><em>Enrich Your Future</em></a><em>. He is also a consultant to RIAs as an educator on investment strategies. He has spent decades helping advisors and investors apply the evidence from academic finance to real-world portfolios. This article is for informational and educational purposes only and should not be construed as specific investment, accounting, legal, or tax advice.</em></p>
+
+<p><a href="https://alphaarchitect.com/volatility-management-momentum-crashes/" target="_blank" rel="noopener">Can Volatility Management Tame Momentum Crashes? Evidence from Developed and Emerging Markets</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/volatility-management-momentum-crashes/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
