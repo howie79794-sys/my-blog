@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>The internet failed as a social technology · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="dropcap">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>宏观 · 科技 · 中国观察</div>
+    <h1 class="title">The internet failed as a social technology</h1>
+    <div class="byline">
+      <span class="author">诺亚·史密斯</span><span class="dot">◆</span>
+      <span class="src"><a href="https://www.noahpinion.blog/p/the-internet-failed-as-a-social-technology" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-19 · 2093 words</span>
+    </div>
+    <div class="body"><figure><a href="https://substackcdn.com/image/fetch/$s_!pjOe!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F52e79e10-0827-43c1-94bf-dc016e9232c8_934x699.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!pjOe!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F52e79e10-0827-43c1-94bf-dc016e9232c8_934x699.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Image by Indolering via <a href="https://commons.wikimedia.org/wiki/File:Netscape_Navigator_1.22_Screenshot.png" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure><p><em>“Sometimes you wanna go/ Where everybody knows your name/ And they're always glad you came” — Cheers Theme Song</em></p><p>A lot of people in my social circle are talking about the recent XKCD comic, “<a href="https://xkcd.com/3338/" target="_blank" rel="noopener">Internet Friends</a>”. That’s not surprising, since my social circle are mostly Millennials, and as <a href="https://x.com/fchollet/status/2133696757565465062" target="_blank" rel="noopener">Francois Chollet said</a>, “Internet Friends” is probably the most Millennial-coded comic ever made.</p><p>Every generation grows up with the internet now, but my generation grew up <em>with </em>the internet. Older Millennials — the people born in the early 80s — spent our early childhoods in a world where if you wanted to know the capital of Zambia, or what Niagara Falls looks like, or how to bake a souffle, you had to look in a paper book or ask someone who knew the answer. Then, during our late childhoods and our teenage years, we lived through the invention of chat groups,<a href="#footnote-1" target="_blank" rel="noopener">1</a> email, websites, forums, image search, online video, and instant messaging. Then in our 20s and 30s we lived through the advent of social media, smartphones, and vertical scrolling video feeds. We will be the only generation — ever — who deeply understands the pre-internet world, the “old internet” before social media and smartphones, <em>and</em> the modern ubiquitous internet. </p><p>That “old internet” was the really special one — the ephemeral liminal space between the old world and the new. It’s something that will never come again, because it relied on a very particular, unstable balance between what you <em>could</em> do online and what you <em>couldn’t</em>.<a href="#footnote-2" target="_blank" rel="noopener">2</a> In the 1990s and the 2000s, the internet was an adjunct to the real world — a place you could go to escape annoying neighbors and stupid bosses at work and bullies at your high school and so on. The Old Internet was where you could <em>find your people</em> — the anime fans, the Star Trek nerds, or whoever. You essentially lived a double life, and when one of the lives got stressful or bummed you out, you could <a href="https://www.wired.com/1994/11/gay-teen/?utm_source=chatgpt.com" target="_blank" rel="noopener">switch over to the other</a>. </p><p>This ability to exit your social context whenever it became unpleasant might have contributed to the increase in teen happiness during the 1990s and 2000s, before the smartphone and social media took over and everything went into reverse:</p><figure><a href="https://substackcdn.com/image/fetch/$s_!ToNS!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F756de1a9-af10-47df-868a-c0244726a21d_793x720.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!ToNS!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F756de1a9-af10-47df-868a-c0244726a21d_793x720.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Source: Monitoring the Future via <a href="https://www.generationtechblog.com/p/for-teens-the-loneliness-epidemic" target="_blank" rel="noopener">Jean Twenge</a></figcaption></figure><p>In fact, there was a <a href="https://www.cs.cmu.edu/~kiesler/publications/2002pdfs/2002_Internet-Paradox-Revisited.pdf" target="_blank" rel="noopener">bunch</a> of <a href="https://academic.oup.com/jcmc/article/12/4/1169/4582968" target="_blank" rel="noopener">survey evidence</a> in <a href="https://academic.oup.com/joc/article-abstract/59/1/79/4098527?redirectedFrom=fulltext" target="_blank" rel="noopener">the 2000s</a> suggesting that internet use made people <a href="https://pubmed.ncbi.nlm.nih.gov/19899932/" target="_blank" rel="noopener">happier</a>. </p><p>This is exactly the dynamic that Randall Munroe depicts in the first half of his comic. For example:</p><figure><a href="https://substackcdn.com/image/fetch/$s_!Ferh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffdc66d9d-e5b5-48d1-af5e-da902544023c_937x572.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!Ferh!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffdc66d9d-e5b5-48d1-af5e-da902544023c_937x572.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Source: <a href="https://xkcd.com/3338/" target="_blank" rel="noopener">XKCD</a></figcaption></figure><p>To be fair, both Munroe and I might be romanticizing the Old Internet too much. I suspect if that era had gone on longer, we would have started to see some downsides to the sorting of humanity into like-minded bubbles. One possible problem is that when people aren’t forced to get along with their neighbors, they may <a href="https://www.noahpinion.blog/p/vertical-communities" target="_blank" rel="noopener">start identifying more with people far away</a> who share their same race, religion, hobbies, etc. That could be disruptive to the provision of local public goods, which depends on neighbors wanting the same things. Perfect social sorting might also have <a href="https://www.amazon.com/dp/1250108691?plpRedirect=mhFallback&ref=clp_hp_h_pc" target="_blank" rel="noopener">frozen in social inequalities</a>, as society’s classes came into less and less frequent contact.</p><p>But we never really got to see how well the Old Internet would age, because the era of smartphones and social media arrived in the 2010s and blew it all away. </p><p>In fact, I think there were several distinct changes, which we tend to conflate. The first was just the <em>composition of the internet population</em>. When you had to be on a PC to use the internet, and when it helped to be a little bit of a nerd to figure out how to use it, online spaces were naturally gatekept — it was a bunch of nerds and freaks and smart people and early adopters. But when everyone had a smartphone in their pocket and was online 24/7, it opened up every online space to an influx of average people. The “<a href="https://en.wikipedia.org/wiki/Eternal_September" target="_blank" rel="noopener">Eternal September</a>” came for the entire internet, and the nerds were no longer able to stay one step ahead of the normie hordes.</p><p>This was facilitated, of course, by social media’s <em>network effects</em>. The open web had a weak network effect that operated via long chains of hyperlinks — it made sense to be on the web if everyone else was, but most parts of the web were pretty isolated from one another. Social media sites had much stronger network effects, which basically pulled everyone off the web and onto a few feeds. Munroe has a great representation of this:</p><figure><a href="https://substackcdn.com/image/fetch/$s_!1tCb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2eb74e3b-5975-4b5c-a986-9cf32fa28992_755x795.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!1tCb!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2eb74e3b-5975-4b5c-a986-9cf32fa28992_755x795.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Source: <a href="https://xkcd.com/3338/" target="_blank" rel="noopener">XKCD</a></figcaption></figure><p>Munroe calls these platforms “walled gardens”, but they weren’t really either of those things. There were no walls — you could be on all of the major social media sites at once, they were all free to join, and you could cross-post stuff very easily. Nor were they gardened — they all tried to do content moderation, but trolls and propaganda and fake news overwhelmed all of them in the end. </p><p>What really kept everyone on Facebook, Twitter, Instagram, and LinkedIn was just the network effect. You had to be on Facebook because your friends all were — and they were on it because you were. You had to have discussions on Twitter because that’s where everyone else was having discussions. And so on. </p><p>This was probably an inevitable transformation. People were thinking about how to leverage network effects to make money off of the internet for a long time — Facebook was hardly the first social network, it was just the first that stuck around and made boatloads of money. As soon as the basic technologies for social media feeds were in place — and those technologies weren’t very hard to create — it was inevitable that more and more people would be drawn out of their little isolated ponds on the World Wide Web and into one whirlpool or another. </p><p>And what made social media so much worse than the old internet wasn’t that it was dominated by a few big corporations. What really made it worse was:</p><ol><li><p>You were stuck interacting with a bunch of people you really didn’t get along with, and</p></li><li><p>As more of society moved onto social media, it became more and more socially necessary to be on the internet all the time.</p></li></ol><p>Both of these are just immediately downstream of <em>network effects</em>. On the old internet you could choose which forums to hang out in, and if you didn’t like the people there, you could leave and hang out with a different group of people. But in the age of Facebook and Twitter, there were only a few forums where everyone was hanging out, so there was nowhere to really run to. Your Facebook wall was filled with your woke college buddies cancelling you for cultural appropriation and your right-wing relatives screaming at you about Hillary Clinton’s emails. Your Twitter feed was filled with Nazis, communists, and random angry grad students cancelling you for cultural appropriation. Sure, there was some good stuff too — some great memes and viral jokes and so on. But it was all mixed in with the slop. </p><p>The internet’s creators <a href="https://www.eff.org/cyberspace-independence?utm_source=chatgpt.com" target="_blank" rel="noopener">dreamed of giving a voice to the voiceless</a>. But when we did that, it turned out that what the voiceless had mostly wanted to say was “F*** you.”</p><p>And there was nowhere else to go. The “real world” was just a bunch of people standing around looking at the social media feeds on their phones. The bullies and annoying bosses and boring neighbors that you used to go to the internet to escape from were now all on Facebook and Twitter, giving you a hard time. But your friends were there too, and your colleagues, and your family.</p><figure><a href="https://substackcdn.com/image/fetch/$s_!BSC5!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6fb9e873-fa4f-4e8e-ac08-3a7f178d46b8_810x810.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!BSC5!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6fb9e873-fa4f-4e8e-ac08-3a7f178d46b8_810x810.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Source: <a href="https://ourworldindata.org/data-insights/young-americans-spend-much-more-time-alone-than-they-did-fifteen-years-ago" target="_blank" rel="noopener">OWID</a></figcaption></figure><p>You could go pet a dog or touch some literal grass, but if you wanted human interaction, you had to go back to the maelstrom of hate and shouting and boring crap. </p><p>Social media had <a href="https://www.nber.org/papers/w31771" target="_blank" rel="noopener">become a “product trap”</a> — a product that people are willing to pay for, but which destroys value through a toxic network effect. And in doing so, it basically broke the rules that had governed human interaction since time immemorial, and might have even <a href="https://en.wikipedia.org/wiki/Dunbar%27s_number" target="_blank" rel="noopener">evolved into our genes</a>. Our social circles had become so large that they were alienating and ridden with conflict. </p><p>But even the strongest network effect probably can’t last forever, and the equilibrium of the 2010s internet was bad and couldn’t last. Eventually, despite the Charybdis-like pull of the big open platforms, some people started trickling away to more private forums again — to Discords and Facebook groups, to DM chats and subreddits. The internet <a href="https://www.noahpinion.blog/p/the-internet-wants-to-be-fragmented" target="_blank" rel="noopener">wanted to be fragmented</a>. Meanwhile, other people migrated out to TikTok and to other forms of passive media consumption — basically, <a href="https://www.derekthompson.org/p/why-everything-became-television" target="_blank" rel="noopener">television</a> — and mostly <a href="https://nymag.com/intelligencer/article/7-reasons-to-think-social-media-has-peaked.html" target="_blank" rel="noopener">stopped posting at all</a>. Whether short-form video feeds will ultimately make people happier than getting screamed at on Twitter and Facebook is, of course, not yet known. So far, it looks like TikTok isn’t much more fun than social media:</p><figure><a href="https://substackcdn.com/image/fetch/$s_!gN-U!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbab2efdf-86e6-4464-8955-9221b396f336_932x642.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!gN-U!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbab2efdf-86e6-4464-8955-9221b396f336_932x642.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Source: Verasight via <a href="https://www.derekthompson.org/p/the-regret-economy" target="_blank" rel="noopener">Derek Thompson</a></figcaption></figure><p>It’s getting harder to avoid the conclusion that the internet — so far, at least — has mostly failed as a tool for facilitating meaningful social interaction. That doesn’t mean it’s destined to <em>always </em>fail — the Old Internet gave us some hint of a positive role for online interaction, and the recent shift back toward small chat groups could be the start of a healthy adaptation. But so far, radically disrupting the way that human beings socialize looks like it’s been a net negative. </p><p>That doesn’t mean the internet failed as a <em>general technology</em>, of course. It facilitated a (short-lived) <a href="https://researchworks.creighton.edu/esploro/outputs/journalArticle/The-Internets-Contribution-to-US-Productivity/991005972539202656" target="_blank" rel="noopener">productivity boom</a>, gave us incredibly valuable <a href="https://web.stanford.edu/~leinav/pubs/AEJmacro2023.pdf" target="_blank" rel="noopener">e-commerce</a>, and so on. It didn’t produce the self-sustaining flood of recombinant innovation that Paul Romer and others had <a href="https://paulromer.net/economic-growth/" target="_blank" rel="noopener">hoped for</a>, but it did give a <a href="https://www.ifo.de/DocDL/cesifo1_wp8646.pdf" target="_blank" rel="noopener">modest boost to technological progress</a>. </p><p>And most importantly, the internet enabled the creation of AI. It was by reading the Web that LLMs first learned to speak and to reason; later breakthroughs have all built off of that foundation. The internet by itself was only a modestly effective superintelligence, but it ended up giving birth to a far more powerful child.</p><p>Still, I absolutely feel Randall Munroe’s pain at the loss of the dream of the Old Internet. I suspect the whole Millennial generation — or at least the older half of that generation — feels it too. For a brief moment, we found the holy grail of human interaction — a room where our friends were all hanging out, where we could just pop in any time. That dream couldn’t last, but perhaps one day we’ll resurrect it. </p><p>In the meantime, fortunately, there are still <em>real</em> rooms where you can hang out with <em>some</em> of your friends. At the end of his comic, Munroe’s protagonist — bored by talking to LLMs all day — uses cryptographically secure private networks to talk to his friends, then invites them to drive out and go stargazing in the real world. But the truth is, <em>you don’t need a cryptographically secure network to do that</em>. </p><p>In fact, you only need a little bit of technology. That thing in your pocket is called a “phone” for a reason. Take it out, and instead of opening TikTok or Instagram, open up your contact list and call one of your friends on the phone. Talk to them for a bit, see what they’ve been doing. Then call up another friend, and another. Invite them over to eat dinner at your house. Or watch some anime, or go to a restaurant, or go for a walk. We can’t go back to the Old Internet, but we can always go back to the time before. I seem to remember it not being so bad. </p><p class="button-wrapper" data-attrs="{&quot;url&quot;:&quot;https://www.noahpinion.blog/subscribe?&quot;,&quot;text&quot;:&quot;Subscribe now&quot;,&quot;action&quot;:null,&quot;class&quot;:null}" data-component-name="ButtonCreateButton"><a href="https://www.noahpinion.blog/subscribe?" target="_blank" rel="noopener">Subscribe now</a></p><p class="button-wrapper" data-attrs="{&quot;url&quot;:&quot;https://www.noahpinion.blog/p/the-internet-failed-as-a-social-technology?utm_source=substack&utm_medium=email&utm_content=share&action=share&quot;,&quot;text&quot;:&quot;Share&quot;,&quot;action&quot;:null,&quot;class&quot;:null}" data-component-name="ButtonCreateButton"><a href="https://www.noahpinion.blog/p/the-internet-failed-as-a-social-technology?utm_source=substack&utm_medium=email&utm_content=share&action=share" target="_blank" rel="noopener">Share</a></p><a href="#footnote-anchor-1" target="_blank" rel="noopener">1</a><p>What about Usenet? Gee, I hate to disillusion all you Generation Xers out there, but as far as I can tell, Usenet didn’t really get going until the ‘90s. :-)</p><p>Flames to /dev/null, please.</p><a href="#footnote-anchor-2" target="_blank" rel="noopener">2</a><p>In fact, younger readers may not appreciate it, but Vernor Vinge’s novel A Fire Upon the Deep is a paean to the Old Internet. It’s about a world where the space gods have limited faster-than-light communication to low bandwiths, so the galaxy runs on…Usenet.</p></div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://www.noahpinion.blog/p/the-internet-failed-as-a-social-technology" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
