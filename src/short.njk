@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.shorts
+  size: 1
+  alias: note
+permalink: "{{ note.url }}"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ note.kind }} · {{ note.stamp }} · 短句"
+  # The base layout escapes this value in the meta attribute.
+  description: "{{ note.preview | safe }}"
+---
+<div class="short-single">
+  <a class="short-back" href="/shorts/"><span aria-hidden="true">{{ shortIcons.ArrowLeft | safe }}</span>全部短句</a>
+  {% include "short-entry.njk" %}
+</div>
+{% include "short-viewer.njk" %}

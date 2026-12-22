@@ -11,11 +11,11 @@ eleventyExcludeFromCollections: true
     <language>{{ site.language }}</language>
     {% for post in collections.posts %}
     <item>
-      <title>{{ post.data.title }}</title>
-      <link>{{ site.url }}{{ post.url }}</link>
-      <guid>{{ site.url }}{{ post.url }}</guid>
+      <title>{{ post.data.title | escape }}</title>
+      <link>{{ post.url | htmlBaseUrl(site.url) }}</link>
+      <guid>{{ post.url | htmlBaseUrl(site.url) }}</guid>
       <pubDate>{{ post.date | dateToRfc822 }}</pubDate>
-      <description><![CDATA[{{ post.templateContent | safe }}]]></description>
+      <description><![CDATA[{{ post.templateContent | htmlBaseUrl(site.url) | safe }}]]></description>
     </item>
     {% endfor %}
   </channel>

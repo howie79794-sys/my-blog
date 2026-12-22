@@ -6,11 +6,15 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
-    "build:search": "npm run build && pagefind --site _site"
+    "build:search": "npm run build && pagefind --site _site",
+    "shorts:sync": "node scripts/sync-shorts.js",
+    "test:shorts": "node --test tests/shorts.test.js"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.0",
     "@11ty/eleventy-plugin-rss": "^2.0.3",
+    "lucide-static": "^0.468.0",
+    "markdown-it": "^14.2.0",
     "pagefind": "^1.4.0"
   },
   "engines": {

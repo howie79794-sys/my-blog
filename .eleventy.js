@@ -1,8 +1,16 @@
 const rssPlugin = require("@11ty/eleventy-plugin-rss");
+const { kinds, readShorts } = require("./lib/shorts");
+const { Link2, ArrowRight, ArrowLeft, X } = require("lucide-static");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(rssPlugin);
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addWatchTarget("./shorts/");
+  eleventyConfig.addCollection("shorts", readShorts);
+  eleventyConfig.addGlobalData("shortIcons", { Link2, ArrowRight, ArrowLeft, X });
+  eleventyConfig.addFilter("shortKinds", entries =>
+    kinds.filter(kind => entries.some(entry => entry.kind === kind))
+  );
 
   eleventyConfig.addCollection("posts", function (collectionApi) {
     return collectionApi

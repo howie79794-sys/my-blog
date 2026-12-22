@@ -74,6 +74,6 @@ layout: layouts/base.njk
       async
     ></script>
   {% else %}
-    <p class="empty">评论功能尚未配置完成（需要在 <code>src/_data/site.json</code> 里填入真实的 Giscus repo / repoId / categoryId）。</p>
+    <p>想聊聊这篇日记？<a href="{{ site.issues }}/new?title={{ ('[留言] ' + title) | urlencode }}&amp;body={{ (site.url + page.url) | urlencode }}">在 GitHub 公开留言</a>　·　<a href="/guestbook/">翻翻留言簿</a></p>
   {% endif %}
 </section>

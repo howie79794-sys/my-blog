@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+title: 短句
+permalink: /shorts/
+description: 稼轩的随想、见闻、摘录和随手拍下的日常。
+---
+<header class="short-heading">
+  <h1>短句</h1>
+  <span class="short-seal">拾零</span>
+  <span class="short-count" aria-live="polite">共 {{ collections.shorts.length }} 条</span>
+</header>
+{% if collections.shorts.length %}
+  <div class="short-filters" role="group" aria-label="短句分类" hidden>
+    <button type="button" data-kind="" aria-pressed="true">全部</button>
+    {% for kind in collections.shorts | shortKinds %}
+      <button type="button" data-kind="{{ kind }}" aria-pressed="false">{{ kind }}</button>
+    {% endfor %}
+  </div>
+  <div class="short-stream">
+    {% for note in collections.shorts %}
+      {% include "short-entry.njk" %}
+    {% endfor %}
+  </div>
+  {% include "short-viewer.njk" %}
+{% else %}
+  <p class="empty">还没有公开的短句。</p>
+{% endif %}

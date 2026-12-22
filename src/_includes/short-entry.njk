@@ -1,0 +1,34 @@
+<article class="short-entry" data-kind="{{ note.kind }}" aria-label="{{ note.stamp }} {{ note.kind }}">
+  <a class="short-date" href="{{ note.url }}" aria-label="{{ note.stamp }} 的短句">
+    <time datetime="{{ note.datetime }}">
+      <span>{{ note.date.slice(0, 7) | replace("-", ".") }}</span><b>{{ note.date.slice(8) }}</b>
+      {% if note.time %}<span class="short-time">{{ note.time }}</span>{% endif %}
+    </time>
+  </a>
+  <div class="short-main">
+    <header class="short-meta">
+      <a href="{{ note.url }}" title="单独阅读">{{ note.kind }}</a>
+      <span class="short-feedback" role="status"></span>
+      <button type="button" class="short-copy" aria-label="复制短句链接" title="复制短句链接" hidden>
+        <span aria-hidden="true">{{ shortIcons.Link2 | safe }}</span>
+      </button>
+    </header>
+    {% if note.html %}<div class="short-body">{{ note.html | safe }}</div>{% endif %}
+    {% if note.credit %}<div class="short-credit">摘自 {{ note.credit | safe }}</div>{% endif %}
+    {% if note.media.length %}
+      <div class="short-media">
+        {% for item in note.media %}
+          {% if item.type == 'image' %}
+            <a class="short-photo" href="{{ item.url }}" title="查看大图" target="_blank" rel="noopener">
+              <img src="{{ item.url }}" alt="{{ item.alt | escape }}"{% if note != collections.shorts[0] and page.url == '/shorts/' %} loading="lazy"{% endif %} decoding="async">
+            </a>
+          {% elif item.type == 'video' %}
+            <video controls playsinline preload="metadata" aria-label="{{ item.alt | escape }}" src="{{ item.url }}"></video>
+          {% else %}
+            <audio controls preload="none" aria-label="{{ item.alt | escape }}" src="{{ item.url }}"></audio>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</article>

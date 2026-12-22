@@ -73,8 +73,8 @@
 
       items.forEach((item) => {
         const tags = (item.dataset.tags || "").split(",").filter(Boolean);
-        const haystack = `${item.dataset.title || ""} ${item.dataset.date || ""}`.toLowerCase();
-        const matchesTag = activeTags.length === 0 || activeTags.every((t) => tags.includes(t));
+        const haystack = [item.dataset.title, item.dataset.date, item.dataset.tags, item.querySelector(".tl-excerpt")?.textContent].join(" ").toLowerCase();
+        const matchesTag = activeTags.length === 0 || activeTags.some((t) => tags.includes(t));
         const matchesKeyword = !keyword || haystack.includes(keyword);
         const show = matchesTag && matchesKeyword;
         item.style.display = show ? "" : "none";
@@ -95,6 +95,8 @@
         sep.style.display = hasVisible ? "" : "none";
       });
 
+      document.getElementById("resultCount").textContent = `${shown} 篇`;
+      tagRoot.querySelectorAll("[data-tag]").forEach(btn => btn.setAttribute("aria-pressed", btn.classList.contains("on")));
       if (noResults) noResults.hidden = shown !== 0;
       if (tagClear) tagClear.style.display = activeTags.length > 0 ? "" : "none";
       if (searchClear) searchClear.style.display = searchInput.value ? "" : "none";
@@ -207,7 +209,7 @@
     const url = new URL(anchor.href, window.location.origin);
     if (url.origin !== window.location.origin) return false;
     if (url.pathname === window.location.pathname && url.search === window.location.search) return false;
-    if (url.pathname.endsWith(".xml")) return false;
+    if (/\.(xml|png|jpe?g|webp|gif|pdf)$/i.test(url.pathname)) return false;
 
     return true;
   }
@@ -306,7 +308,34 @@
     });
   }
 
+  async function initGuestbook() {
+    const list = document.getElementById("guestMessages");
+    if (!list) return;
+    const q = "repo:howie79794-sys/my-blog is:issue in:title 留言";
+    try {
+      const response = await fetch("https://api.github.com/search/issues?sort=created&per_page=20&q=" + encodeURIComponent(q), {
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) return;
+      const { items } = await response.json();
+      const notes = items.filter(item => item.title.startsWith("[留言]"));
+      list.textContent = notes.length ? "" : "还没有留言。";
+      for (const note of notes) {
+        const a = document.createElement("a");
+        a.href = "https://github.com/howie79794-sys/my-blog/issues/" + note.number;
+        const author = document.createElement("time");
+        author.dateTime = note.created_at;
+        author.textContent = note.created_at.slice(0, 10);
+        a.append(author, note.user.login + " · " + note.title.slice(4).trim());
+        list.append(a);
+      }
+    } catch {
+      // Keep the direct GitHub links available if the public API is unreachable.
+    }
+  }
+
   function initPage() {
+    initGuestbook();
     initThemeToggle();
     initHomeFilters();
     initReadingProgress();

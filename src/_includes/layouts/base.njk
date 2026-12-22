@@ -39,9 +39,10 @@
       <div class="nav-inner">
         <a class="nav-title" href="/">{{ site.title }}</a>
         <div class="nav-links">
-          <a href="/" class="nav-link{% if page.url == '/' %} active{% endif %}">首页</a>
-          <a href="/about/" class="nav-link{% if '/about/' in page.url %} active{% endif %}">关于</a>
+          <a href="/" class="nav-link{% if page.url == '/' or '/posts/' in page.url %} active{% endif %}">日记</a>
+          <a href="/shorts/" class="nav-link{% if '/shorts/' in page.url %} active{% endif %}">短句</a>
           <a href="/archive/" class="nav-link{% if '/archive/' in page.url %} active{% endif %}">归档</a>
+          <a href="/about/" class="nav-link{% if '/about/' in page.url %} active{% endif %}">关于</a>
           <a href="/health/" class="nav-link{% if '/health/' in page.url %} active{% endif %}">健康</a>
           <button
             type="button"
@@ -61,7 +62,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>{{ site.title }} · 由 Eleventy 渲染 · Giscus 评论</p>
+      <p><a href="/about/">关于稼轩</a>　·　<a href="/guestbook/">留言簿</a>　·　<a href="/feed.xml">RSS 订阅</a></p>
       <p class="footer-ornament">·&nbsp;·&nbsp;·&nbsp;·&nbsp;·</p>
     </footer>
 

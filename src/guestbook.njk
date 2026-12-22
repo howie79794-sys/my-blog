@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+title: 留言簿
+permalink: /guestbook/
+---
+<h1 class="art-h1">留言簿</h1>
+<div class="about-bio">
+  <p>看完哪篇日记有话想说，或者觉得我哪里讲得不对，都欢迎来聊聊。</p>
+  <p><a href="{{ site.issues }}/new?title=%5B留言%5D%20给稼轩">写一条留言 ↗</a>　·　<a href="{{ site.issues }}?q=is%3Aissue%20in%3Atitle%20留言">全部留言 ↗</a></p>
+  <p class="guest-note">留言会公开显示在 GitHub，需要登录。请别留下手机号等私人信息。</p>
+</div>
+<div class="section-label">最近留言</div>
+<div id="guestMessages" class="diary-picks" role="status">可在 GitHub 查看全部留言。</div>
