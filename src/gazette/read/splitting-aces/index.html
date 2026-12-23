@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Splitting Aces · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>能源 · 宏观</div>
+    <h1 class="title">Splitting Aces </h1>
+    <div class="byline">
+      <span class="author">Doomberg</span><span class="dot">◆</span>
+      <span class="src"><a href="https://newsletter.doomberg.com/p/splitting-aces" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-23 · 647 words</span>
+    </div>
+    <div class="body"><p><em>“Prophecy is what we all have to go by now.”</em> – Prince</p><p>The trick to effective lateral thinking is to minimize one’s emotional attachment to the correctness of a premise while brainstorming what it might mean if it were true. Pulling on seemingly absurd strings occasionally releases a prize. When an unlikely premise is consistent with recent history and predictive about the future, we treat it as an operative mental model, to be used until its predictions cease to materialize.</p><p>On November 27th, we <a href="https://newsletter.doomberg.com/p/do-not-pass-go" target="_blank" rel="noopener">published</a> an early-stage mental model that reframed the Jensen Huang scandal as cover for something much bigger than its tawdry details might imply: What if one of the frontier AI labs in the US had unlocked recursive self-improvement (RSI), and American authorities were urgently pulling up the ladders on Chinese competition? After all, if RSI can be achieved using existing architectures, then denying competitors access to those tools would presumably take on significant urgency—especially if the Pentagon wanted to monopolize God Mode for itself.</p><figure><a href="https://substackcdn.com/image/fetch/$s_!9-lt!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff3dca15a-5f69-4164-bca2-478e0e6f5efb_1024x683.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!9-lt!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff3dca15a-5f69-4164-bca2-478e0e6f5efb_1024x683.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Where’s the ball? | Getty</figcaption></figure><p>The most extreme prediction embedded in that original piece—that the US military might seek to destroy TSMC’s foundries in Taiwan—was a bridge too far for even our more laterally oriented readers, judging by the comments and emails it elicited. We thus returned on <a href="https://newsletter.doomberg.com/p/match-kings" target="_blank" rel="noopener">December 12</a> with a less destructive test case. The newfound urgency around getting anti-China chip restrictions through Congress—and in particular, the MATCH Act aimed at ASML and its cutting-edge lithography machines—seemed to play into the same theory:</p><blockquote><p>“<em>We’ll be watching this one closely, as the fate of the MATCH Act will be an early test of whether our mental model on RSI is operative. If it is, expect US lawmakers to find whatever means are required to get the anti-China legislation over the line, regardless of what Trump might be telling reporters now or even Xi over the weekend. If the bill gets punted into the next Congress, we’ll know to retire the model accordingly.</em>”</p></blockquote><p>For a while, the act looked unlikely to pass, embedded as it was in a broad and controversial defense authorization bill that was ultimately voted down. And then, in a rare act of bipartisan cooperation and in the closing days of the current lame-duck session, the bill was included in a broader package of related restrictions that <a href="https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html" target="_blank" rel="noopener">passed</a> both chambers with lightning speed and, quite literally, no opposition whatsoever:</p><blockquote><p>“<em>The House on Monday sent a package of export control proposals aimed at limiting China’s access to advanced artificial intelligence chips to President Donald Trump’s desk, as part of a bipartisan effort that gained momentum in the wake of a scandal involving Nvidia CEO Jensen Huang.</em></p><p><em>The House overwhelmingly approved the legislation by a vote of 331-0 on its last day in session for this Congress.</em></p><p><em>The Senate advanced the package unanimously on Sunday in one of the chamber’s last acts of the 119th Congress. The House voted on the package via a process known as ‘suspension of the rules,’ which allows for expedited consideration of normally noncontroversial legislation but requires two-thirds support rather than a simple majority.</em>”</p></blockquote><figure><a href="https://substackcdn.com/image/fetch/$s_!TzhE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdd9e6217-aed3-42fa-87f3-77b61f824853_1920x1080.jpeg" target="_blank" rel="noopener"><img src="https://substackcdn.com/image/fetch/$s_!TzhE!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdd9e6217-aed3-42fa-87f3-77b61f824853_1920x1080.jpeg" referrerpolicy="no-referrer" loading="lazy" alt=""></a><figcaption class="image-caption">Now we’re interested | CSPAN</figcaption></figure><p>While there is a slim chance Trump will veto the legislation, we find this unlikely in light of the toxic reaction to his most recent exercise of that presidential authority. Assuming the bill becomes law as expected, what does this mean for the status of our mental model, and might the most extreme consequences we initially contemplated materialize in the weeks or months ahead? It’s now far more likely than you might think. Let’s double down and explore why.</p><p style="text-align: center;">Our <strong>Holiday Bonus Expires at Midnight!</strong> Don’t miss this opportunity get free access to two bonus presentations with the purchase of an annual subscription: <em><strong>Basin Kings: How the Rice Family Conquered Appalachia </strong></em>and<em><strong> Sector Deep-Dive: North American Midstream</strong></em>.</p><p class="button-wrapper" data-attrs="{&quot;url&quot;:&quot;https://newsletter.doomberg.com/subscribe&quot;,&quot;text&quot;:&quot;Upgrade Today!&quot;,&quot;action&quot;:null,&quot;class&quot;:null}" data-component-name="ButtonCreateButton"><a href="https://newsletter.doomberg.com/subscribe" target="_blank" rel="noopener">Upgrade Today!</a></p></div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://newsletter.doomberg.com/p/splitting-aces" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
