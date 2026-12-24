@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Noah and Arvind Subramanian talk about India · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>宏观 · 科技 · 中国观察</div>
+    <h1 class="title">Noah and Arvind Subramanian talk about India</h1>
+    <div class="byline">
+      <span class="author">诺亚·史密斯</span><span class="dot">◆</span>
+      <span class="src"><a href="https://www.noahpinion.blog/p/noah-smith-and-arvind-subramanian" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-24 · 790 words</span>
+    </div>
+    <div class="body"><p>Last month, I wrote a post highlighting recent economic progress in India:</p><p>(I also wrote <a href="https://www.noahpinion.blog/p/roundup-92-china-india-and-more" target="_blank" rel="noopener">a brief follow-up</a> a month later.)</p><p>Arvind Subramanian, one of the most important scholars of India’s economy, contacted me and asked me if I’d like to “discuss our differences” on the question of India’s recent performance. Of course I said yes. Long-time readers of this blog will remember when I interviewed Arvind back in 2022:</p><p>Arvind has recently <a href="https://www.piie.com/publications/working-papers/2026/indias-20-years-gdp-misestimation-new-evidence" target="_blank" rel="noopener">sounded a cautious note</a> about the reliability of India’s economic numbers, so it seemed like we might have fertile grounds for disagreement! That’s a daunting prospect, of course, since Arvind knows infinitely more about the Indian economy than I do. </p><p>As it happened, though, we ended up mostly agreeing! Some points from the discussion:</p><ul><li><p>Arvind believes that <strong>India is pioneering its own development model</strong>, which stands in contrast to the East Asian and Western models. I think that’s probably true, but that the importance of some development strategies — urbanization, labor-intensive manufacturing, and so on — is eternal, so India shouldn’t neglect these. He agrees.</p></li><li><p>Arvind argues that <strong>the 2010s were a relatively disappointing time</strong> for India’s economy, featuring a banking crisis and a growth slowdown relative to the red-hot 2000s. I noted that even that slowdown didn’t look too terrible, as India’s living standards <a href="https://ourworldindata.org/grapher/gdp-per-capita-worldbank?tab=line&time=2010..2019&country=~IND" target="_blank" rel="noopener">increased by more than 50%</a> over that decade. But yes, it’s important to set our expectations high, and India can do better than it did in the 2010s!</p></li><li><p>Arvind and I both agree that <strong>India has seen an acceleration of growth in the years since the pandemic</strong>. Encouragingly, this growth looks broad-based and includes a big expansion in manufacturing. Arvind expressed optimism that manufacturing could spread from the richer Indian states to the poorer ones. </p></li><li><p>Arvind and I are both optimistic about <strong>the boom in Indian electronics manufacturing</strong> — Apple now <a href="https://www.bloomberg.com/news/articles/2026-03-10/apple-now-makes-about-25-of-iphones-in-india-after-china-pivot" target="_blank" rel="noopener">makes 25% of its iPhones there</a>, and India has started moving up the value chain into component manufacturing as well. This looks very much like the traditional development path, though of course it’s only one small part of the overall Indian economy. </p></li><li><p>I asked Arvind why <strong>such a low percent of Indian women work</strong> in the formal economy. He partially blamed traditional culture, but expressed optimism that increased demand from labor-intensive manufacturing could draw more women into the workforce in the near future.</p></li><li><p>I asked Arvind why <strong>India has been so slow to urbanize</strong>. He said part of this is a statistical illusion, and that India is more urbanized than the official numbers say. I buy this explanation, since China’s low urbanization rate relative to America is basically an illusion — a lot of “rural” Chinese residents live in denser, more built-up areas than a lot of “urban” American residents. Arvind also said that India’s federal system, and the often poor quality of local government, has held back urbanization somewhat. </p></li><li><p>I asked Arvind <strong>whether China will be able to deliberately stop India from industrializing</strong>, by withholding critical components and engineering expertise. Arvind said that this wouldn’t be a problem in low-skilled labor-intensive industries, but that in higher-value capital-intensive industries it could become a problem. </p></li><li><p>Arvind argued that <strong>India had to make sure that it does industrial policy right</strong>, putting time limits on subsidies so they don’t become a permanent crutch. I agree, of course. </p></li><li><p>Arvind and I discuss the problem that <strong>many Indian manufacturers are too small </strong>to achieve competitive economies of scale. He said that this was partly because of regulation — the Indian government often tries to keep companies from becoming too big, which is a legacy of socialism.</p></li><li><p>I expressed concern that <strong>India could be held back by a lack of bank finance</strong>, which is almost always necessary for manufacturers to scale up. Arvind was optimistic that an expansion of banking will alleviate this constraint in the near future. </p></li><li><p>I asked Arvind to evaluate Modi’s economic policies. He praised Modi’s infrastructure investment, increased welfare spending, and boosting of digital services. But he argued that Modi needs to do a lot more to stimulate private-sector investment, and that this requires regulatory reform and better protection of property rights. </p></li><li><p>I asked Arvind if I had managed to bring out his inner India-optimist. He told me that I had, at least to some extent, and we concluded on an optimistic note.</p></li></ul><p>Anyway, this was a great discussion, and I hope to do it again sometime! India is the world’s largest country, its fastest-growing major economy, and perhaps can even now be described as a rising power. Its future is critical to the future of the world, so expect India to be an increasingly important topic of discussion in the years ahead.</p><p class="button-wrapper" data-attrs="{&quot;url&quot;:&quot;https://www.noahpinion.blog/subscribe?&quot;,&quot;text&quot;:&quot;Subscribe now&quot;,&quot;action&quot;:null,&quot;class&quot;:null}" data-component-name="ButtonCreateButton"><a href="https://www.noahpinion.blog/subscribe?" target="_blank" rel="noopener">Subscribe now</a></p><p class="button-wrapper" data-attrs="{&quot;url&quot;:&quot;https://www.noahpinion.blog/p/noah-smith-and-arvind-subramanian?utm_source=substack&utm_medium=email&utm_content=share&action=share&quot;,&quot;text&quot;:&quot;Share&quot;,&quot;action&quot;:null,&quot;class&quot;:null}" data-component-name="ButtonCreateButton"><a href="https://www.noahpinion.blog/p/noah-smith-and-arvind-subramanian?utm_source=substack&utm_medium=email&utm_content=share&action=share" target="_blank" rel="noopener">Share</a></p></div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://www.noahpinion.blog/p/noah-smith-and-arvind-subramanian" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
