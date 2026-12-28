@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Did The Economist Cry Wolf on Bubbles for 170 Years? · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">Did The Economist Cry Wolf on Bubbles for 170 Years?</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/economist-bubble-warnings-crying-wolf/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-29 · 1341 words</span>
+    </div>
+    <div class="body">
+Why This Matters to You
+
+
+
+<p class="wp-block-paragraph">Eugene Fama is the famous skeptic on bubbles. In his Nobel lecture, he concluded that “confident statements about ‘bubbles’ and what should be done about them are based on beliefs, not reliable evidence.”</p>
+
+
+
+<p class="wp-block-paragraph">The press doesn’t help. The Economist warned about overvaluation in every available archive month from 1843 to 2013. Pure noise, right?</p>
+
+
+
+<p class="wp-block-paragraph">Not so fast. Three economists had an AI read all of these bubble warnings and tracked how the warnings changed.</p>
+
+
+
+<p class="wp-block-paragraph">Their verdict: the level of bubble warnings “carries little information,” but the changes do. And applied to 2026, one version of their index says the AI boom looks bubbly.</p>
+
+
+
+<p class="wp-block-paragraph">Key points:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>The press cries wolf.</strong> The average article implied about a 20% chance of a major collapse within six months. The authors compare that with the 5.7% of months followed by a catalogued bubble peak within six months; these are related measures, not identical event definitions.</li>
+
+
+
+<li><strong>The changes carried information.</strong> Over the full sample, in 74% of comparisons between a bubble month and a normal month, the dynamic factor index was higher in the bubble month. Out of sample, the index alone reduced mean squared error in 12-month NASDAQ return forecasts by about 11% versus a recursively estimated historical mean.</li>
+
+
+
+<li><strong>The 97% AI-bubble reading is a model output, not a forecast of a crash.</strong> One of the authors’ three index versions, the dynamic factor model, gives September 2026 a fitted probability of 97%; the other two say 40%. In the authors’ loss exercise, the index helps only when a missed bubble costs roughly twice as much as a false alarm, or more.</li>
+</ul>
+
+
+
+The Most Important Chart
+
+
+
+<figure class="wp-block-image size-full"><img src="https://alphaarchitect.com/wp-content/uploads/2026/11/economist-bubble-warnings-crying-wolf-1200x630-1.webp" referrerpolicy="no-referrer" loading="lazy" alt=""><figcaption class="wp-element-caption">Source: Grotteria, Monteiro and Yannelis (2026), Cambridge Working Paper 2692, pp. 31–36 and Table 6. Working paper. Recreated by Alpha Architect.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">First, what counts as a bubble month?</p>
+
+
+
+<p class="wp-block-paragraph">The authors test their index against a catalogue of 22 bubble episodes in ten countries, dated from four published histories and datasets, not from the text. A <strong>bubble month</strong> is one inside a catalogue bubble window: a year before a peak through six months after. So the index measures whether a month looks like those windows, not whether a crash comes next month.</p>
+
+
+
+<p class="wp-block-paragraph">Left: the level of the warnings is too high to take literally. Right: the changes line up with bubbles and later NASDAQ returns. Because the level is biased, the index uses each indicator’s moves relative to its own trailing history.</p>
+
+
+
+Key Evidence
+
+
+
+<p class="wp-block-paragraph">The authors fed 795,964 Economist articles from 1843 to 2013 (1962 is missing from the archive) to an AI model (GPT-4o-mini). It kept about 486,000 market-related articles and scored each for speculative language, regulatory warnings, valuation worries and “boom or euphoria” talk. Five of 14 monthly indicators made the cut, and the authors combined them three ways into a monthly bubble index.</p>
+
+
+
+<h3 id="h-20-implied-vs-5-7-realized-the-press-cries-wolf" class="wp-block-heading">20% implied vs. 5.7% realized: the press cries wolf</h3>
+
+
+
+<p class="wp-block-paragraph">The model-implied collapse probability averaged 20%, and it never fell below 12% in any month. The authors compare that with the 5.7% of months followed by a catalogued bubble peak within six months, a roughly 3.5-to-one ratio. In the median month, 36% of market-related articles worried about overvaluation, and the median was still 36% in the quiet 1930–1960 stretch. One caveat the authors flag: part of that 20% comes from the prompt, which told the model to report probabilities near 0.5 for ambiguous articles.</p>
+
+
+
+<h3 id="h-74-of-bubble-vs-normal-comparisons-the-changes-are-informative" class="wp-block-heading">74% of bubble-vs.-normal comparisons: the changes are informative</h3>
+
+
+
+<p class="wp-block-paragraph">Over the full sample, in 74% of comparisons between a bubble month and a normal month, the authors’ dynamic factor index was higher in the bubble month. For Dot-com, the figure was 94% when the probability model was fitted on pre-episode months. Indicator selection still used the full historical catalogue.</p>
+
+
+
+<h3 id="h-8-1-points-lower-what-a-rise-in-the-index-meant-for-nasdaq-returns" class="wp-block-heading">8.1 points lower: what a rise in the index meant for NASDAQ returns</h3>
+
+
+
+<p class="wp-block-paragraph">A one-standard-deviation rise in the dynamic factor index predicted 12-month NASDAQ log returns about 8.1 percentage points lower. Out of sample, the index alone reduced mean squared error in 12-month NASDAQ return forecasts by about 11% versus a recursively estimated historical mean. In-sample, the 12- and 24-month coefficients stayed significant with the authors’ full set of controls, including valuation (the 6-month one did not), and correcting for persistent predictors made them larger.</p>
+
+
+
+<p class="wp-block-paragraph">These are historical sample results. The results are hypothetical results and are NOT an indicator of future results and do NOT represent returns that any investor actually attained.</p>
+
+
+
+<h3 id="h-97-in-one-version-40-in-the-other-two-the-ai-bubble-reading" class="wp-block-heading">97% in one version, 40% in the other two: the AI-bubble reading</h3>
+
+
+
+<p class="wp-block-paragraph">Applied to Economist articles through September 2026, the dynamic factor version of the index sits close to its maximum, a fitted bubble probability of 97%. The other two versions give 40%. The authors say both are well above their post-2010 averages and close to Dot-com levels.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>It’s one model’s number.</strong> The probability model behind it was fitted on labeled bubble and normal months through December 2013. The authors argue that the model cannot know how the unfinished AI boom ends, which removes one hindsight concern. But the comparison with history, including Dot-com, remains exposed to possible leakage.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bubbles and breakthroughs can coexist.</strong> The authors stress that an AI bubble and a genuine technological revolution “are not mutually exclusive.” Railroads and the internet changed the world and still crushed plenty of investors.</p>
+
+
+
+How to Explain This to Clients
+
+
+
+<p class="wp-block-paragraph">When a client forwards a scary bubble headline, ask whether the warnings are louder than usual, not whether they exist. In this Economist sample, the press warned about bubbles almost all the time, so one scary headline tells you very little. When warnings pick up sharply, risk may be higher, but the signal still misses a lot and raises plenty of false alarms.</p>
+
+
+
+<p class="wp-block-paragraph">This is a working-paper index with one strong market result, and the study does not test a rebalancing or market-timing strategy. For related research on spotting bubbles, see our summaries of <a href="https://alphaarchitect.com/stock-price-bubble/" target="_blank" rel="noopener">Andreasen and Bro on stock price bubbles</a> and of <a href="https://alphaarchitect.com/are-stock-market-bubbles-identifiable/" target="_blank" rel="noopener">whether stock market bubbles are identifiable</a>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bottom line:</strong> The press cries wolf, but changes in its tone carried real information in the past, mostly for the NASDAQ. The 97% AI-bubble reading is one model version’s fitted estimate, and it is no crash forecast.</p>
+
+
+
+The Paper
+
+
+
+<p class="wp-block-paragraph">Marco Grotteria (London Business School), Afonso A. Monteiro and Constantine Yannelis (University of Cambridge), “Crying Wolf: Media Warnings and the Predictability of Financial Bubbles.” Cambridge Working Papers in Economics 2692, November 15, 2026; also available as SSRN working paper 7709559.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Status:</strong> Working paper; not peer-reviewed.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7709559" target="_blank" rel="noopener">Paper (SSRN 7709559)</a> · <a href="https://www.econ.cam.ac.uk/sites/default/files/publication-cwpe-pdfs/cwpe2692.pdf" target="_blank" rel="noopener">Open PDF</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Abstract</strong> (the authors’ words, working paper version):</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">We develop a framework that applies large language models (LLMs) to 170 years of The Economist (1843–2013), extracting article-level indicators of speculative content and aggregating them into a monthly bubble index, which we evaluate against 22 documented episodes in ten countries. We document a phenomenon we term “crying wolf”: the press warns of overvaluation in every month and assigns to an imminent crash a probability several times its realized frequency, so the level of its warnings carries little information. Their variation, however, is informative. In 74 percent of comparisons between a bubble month and a normal month, the index is higher in the bubble month, and for the Dot-com episode the share is 94 percent. For a policymaker who regards a missed bubble as several times more costly than a false alarm, the index reduces the expected loss by a fifth to a third relative to ignoring it; for one who weighs the two errors equally, it yields no gain. The index also forecasts lower future returns. Out of sample, the index on its own reduces the mean squared error of 12-month NASDAQ return forecasts by 11 percent relative to the historical mean, and its coefficient remains significant with valuation controls and after correcting for predictor persistence. Applied to September 2026, the index assigns a probability of up to 97 percent to an AI bubble.</p>
+</blockquote>
+<p><a href="https://alphaarchitect.com/economist-bubble-warnings-crying-wolf/" target="_blank" rel="noopener">Did The Economist Cry Wolf on Bubbles for 170 Years?</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/economist-bubble-warnings-crying-wolf/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
