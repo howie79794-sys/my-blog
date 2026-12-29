@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>How Would Wes Gray Invest $1,000 in 2027? · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">How Would Wes Gray Invest $1,000 in 2027?</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/how-would-wes-invest-in-2027/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-30 · 979 words</span>
+    </div>
+    <div class="body">
+<p class="wp-block-paragraph">With 2027 around the corner, plenty of investors are deciding where to put their next dollar. For many, the answer is automatic: buy a broad-based index fund and move on. It’s cheap, it’s simple, and over the last 10 to 15 years it has been a great bet.</p>
+
+
+
+<p class="wp-block-paragraph">But is it the diversified default most people think it is? And if you were starting from scratch, with just $1,000, what would you do?</p>
+
+
+
+<p class="wp-block-paragraph">I sat down with our CEO, Wes Gray, and asked him both questions. In this post, I walk through his answers: what he’d do with the $1,000, why he doesn’t default to the index, and how he prepares for the times when markets fall apart.</p>
+
+
+
+<p class="wp-block-paragraph">Before starting, if you’d rather watch the video version of this blog, make sure to subscribe to our YouTube channel and check out the latest episode on this very topic.</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio">
+
+</figure>
+
+
+
+<p class="wp-block-paragraph">Let’s begin.</p>
+
+
+
+Starting Over With $1,000
+
+
+
+<p class="wp-block-paragraph">If he were truly wiped out, a younger Wes would use the $1,000 to learn. He’d try to build a trading system with AI, then tinker and adapt. Even if he lost money, he’d find out what it feels like to watch a stock go “from a lot to a little,” and he’d rather learn that lesson on $1,000 than on $100,000 or $1 million. As he put it, <em>“there’s a huge ROI on learning.”</em></p>
+
+
+
+<p class="wp-block-paragraph">And if he skipped the learning? He’d do what he does now, which is <em>“boring”</em>: low-cost, low-fee factor investing.</p>
+
+
+
+The 90/10 Split
+
+
+
+<p class="wp-block-paragraph">So how much tinkering is too much?</p>
+
+
+
+<p class="wp-block-paragraph">Wes thinks the data has been studied to death, and that we already have a good idea of what tends to work and why. That leaves the things you can control. Fees, taxes and illiquidity all drag on returns, so Wes tries to avoid them.</p>
+
+
+
+<p class="wp-block-paragraph">His suggestion is to split the portfolio in two. In his version, 5% to 10% goes in a “fun bucket” for experimenting and learning about your own discipline. The rest goes in a rational bucket that’s <em>“hard to screw up.”</em></p>
+
+
+
+Why Not Just Buy the Index?
+
+
+
+<p class="wp-block-paragraph">For many people, that rational bucket is a passive index fund. Wes has nothing against passive: low costs and low taxes are “table stakes.” But he looks at an index the way he looks at any other factor, and through that lens, <strong>the S&P 500 is a</strong> <strong><em>“large cap concentrated growth factor portfolio.”</em></strong> By his rough estimate, about 40% of the weight sits in roughly 10 stocks, mostly expensive, large-cap technology names.</p>
+
+
+
+<p class="wp-block-paragraph">There’s nothing wrong with that bet, and it has paid off. But we don’t get to invest in the rearview mirror. So the question Wes asks himself is: which factors do I want to own, and why?</p>
+
+
+
+Value and Momentum for 2027
+
+
+
+<p class="wp-block-paragraph">For his own money, the answer is two factors. The first is <em>“cheap stocks everyone hates, better known as value stocks.”</em> The second is momentum: stocks that have been winning relative to all the others.</p>
+
+
+
+<p class="wp-block-paragraph">But is that still a good idea in 2027, with AI changing everything? Wes thinks so, because neither idea depends on the technology of the day. With value, a higher expected return is embedded in the low price. With momentum, the only input is price, and relative strength still tends to be a decent predictor. Both seem to come from fear and greed, which haven’t gone anywhere.</p>
+
+
+
+<p class="wp-block-paragraph">The catch is that these portfolios carry more risk, and they’re not the market. You have to be okay with looking different from the S&P 500, potentially for a decade or more.</p>
+
+
+
+<p class="wp-block-paragraph">To combine them, Wes keeps it simple: equal weight, or an equal split of risk. When value is doing great, momentum on average may not be, and vice versa. That’s a known diversification benefit, and every step away from 50/50 gives some of it up. To tilt toward one, your signal has to be accurate enough to make up for what you lost. Or as Wes put it: <em>“I don’t know which one’s going to work. I just know they work differently.”</em></p>
+
+
+
+When the Market Falls Apart
+
+
+
+<p class="wp-block-paragraph">Here’s the thing: value and momentum may diversify each other, but they’re both still stocks. In a real crash, Wes expects both to be down 50% to 60%, or more. <strong>Diversifying among assets that all do fine in normal times won’t help much when times aren’t normal.</strong></p>
+
+
+
+<p class="wp-block-paragraph">He sees three ways to prepare:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Cash.</strong> It’s liquid and it’s always there, but inflation eats away at it.</li>
+
+
+
+<li><strong>Trend following.</strong> Own what’s trending up, otherwise go to cash. It tends to help in slow crashes, the kind that take six to nine months to play out.</li>
+
+
+
+<li><strong>Insurance.</strong> A put option will almost always make money if the market blows up. But insurance isn’t free, and the cost erodes your portfolio over time.</li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">How much of each? That depends on each individual circumstance. Nearly all of Wes’s money is in our business, which largely rises and falls with the market. He already owned more insurance than anybody he knows. Then he had AI stress test his finances, and the verdict was… he’s still underinsured. That’s his situation, not a rule for everyone else.</p>
+
+
+
+So… What About Your $1,000?
+
+
+
+<p class="wp-block-paragraph">There are no hard and fast answers we can provide, especially because everyone’s circumstance is different. If you’re just getting started, you don’t need to copy Wes’s portfolio. But you can borrow his questions. How much of your money is for learning, and how much is for compounding? Which factors do you own, including the ones hiding inside your index fund? And what do you hold for the day stocks fall by half?</p>
+
+
+
+<p class="wp-block-paragraph">If you can answer all three, you’re likely on the right path.</p>
+
+
+
+<p class="wp-block-paragraph"></p>
+<p><a href="https://alphaarchitect.com/how-would-wes-invest-in-2027/" target="_blank" rel="noopener">How Would Wes Gray Invest $1,000 in 2027?</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/how-would-wes-invest-in-2027/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
