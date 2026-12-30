@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>News Beats the Factor Zoo · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">News Beats the Factor Zoo</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/news-factors-vs-132-factor-portfolio-backtest/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2026-12-31 · 1219 words</span>
+    </div>
+    <div class="body">
+Why This Matters to You
+
+
+
+<p class="wp-block-paragraph">The factor zoo has hundreds of characteristics, most of them built from accounting statements and past prices. </p>
+
+
+
+<p class="wp-block-paragraph">Practitioners, meanwhile, have always read the news. What if academics could test if the news was the factor that mattered?</p>
+
+
+
+<p class="wp-block-paragraph">Bryan Kelly and three coauthors test this idea. They use AI to turn Reuters stories into 228 labeled “news factors” and run them against 132 classic factors from 2016 to 2025.</p>
+
+
+
+<p class="wp-block-paragraph">Their verdict: news factors “span the traditional factor zoo and expand the efficient frontier.”</p>
+
+
+
+<p class="wp-block-paragraph">Key points:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Higher Sharpe ratios in a sequential backtest.</strong> From January 2016 to November 2025, the combined news portfolio had backtested annualized Sharpe ratios of 2.35 equal-weighted and 1.83 value-weighted, versus 1.54 and 1.12 for the classic-factor portfolio, before trading costs. Some design choices were evaluated on the same period.</li>
+
+
+
+<li><strong>News explains the zoo better than the zoo explains news.</strong> Five news factors selected before 2016 explained 68% of momentum’s return variation when their coefficients were refitted over 2016–2025. A rolling replication using earlier data explained about 61%. Going the other way, classic factors explained much less of the news factors’ return variation.</li>
+
+
+
+<li><strong>Continuation outweighed reversal in the longer sample.</strong> Over 1996–2025, 90 of 228 topics showed significant 60-day continuation versus 13 showing reversal, without adjustment for multiple testing. Continuation was weaker after 2016.</li>
+</ul>
+
+
+
+The Most Important Chart
+
+
+
+<figure class="wp-block-image size-full"><img src="https://alphaarchitect.com/wp-content/uploads/2026/11/news-factors-vs-132-factor-backtest-1200x630-1.webp" referrerpolicy="no-referrer" loading="lazy" alt=""><figcaption class="wp-element-caption">Source: Didisheim, Kelly, Pourmohammadi and Tian (2026), Figure 10. Working paper. Hypothetical backtest results. Recreated by Alpha Architect.</figcaption></figure>
+
+
+
+<p class="wp-block-paragraph">Two definitions first.</p>
+
+
+
+<p class="wp-block-paragraph">A <strong>factor</strong> is a long-short portfolio sorted on some trait: cheap minus expensive (value), recent winners minus losers (momentum), and so on. The benchmark here is the “JKP” zoo: 132 characteristics from the data of Jensen, Kelly and Pedersen (2022). Kelly is one of the JKP authors, so the benchmark is a zoo that one of this paper’s authors helped build. (For more on the zoo, see our post on why <a href="https://alphaarchitect.com/factor-investing/" target="_blank" rel="noopener">the factor zoo has hundreds of animals but only a handful of species</a>.)</p>
+
+
+
+<p class="wp-block-paragraph">A <strong>Sharpe ratio</strong> is return per unit of risk. Higher is better.</p>
+
+
+
+<p class="wp-block-paragraph"><em>Annualized Sharpe ratios before trading costs, U.S. stocks, signal months January 2016 to November 2025. The dashed bars choose their mix with hindsight and could not have been traded.</em></p>
+
+
+
+<p class="wp-block-paragraph">Over 119 months of sequential backtesting, the news portfolio’s Sharpe ratio was 2.35 equal-weighted and 1.83 value-weighted, versus 1.54 and 1.12 for the JKP portfolio. Even a combination of the two chosen with hindsight (not possible in real time) improved on news alone by only about 6% and 4%.</p>
+
+
+
+<p class="wp-block-paragraph">The results are hypothetical results and are NOT an indicator of future results and do NOT represent returns that any investor actually attained. Indexes are unmanaged and do not reflect management or trading fees, and one cannot invest directly in an index.</p>
+
+
+
+Key Evidence
+
+
+
+<p class="wp-block-paragraph">The news side works like this:</p>
+
+
+
+<ol class="wp-block-list">
+<li><strong>Read.</strong> A 4-billion-parameter language model, trained only on text through November 2015, turns each Thomson Reuters article about a single U.S. stock (1996–2025) into a long list of numbers.</li>
+
+
+
+<li><strong>Compress.</strong> A “sparse autoencoder” squeezes those 4,096 numbers into 256 features, only a few of which light up for any one article.</li>
+
+
+
+<li><strong>Label.</strong> Another AI model names each feature from the 20 pre-2016 headlines that activate it most. Keeping the clearly economic ones leaves 228 topics, grouped into 13 themes like earnings, analyst actions and M&A.</li>
+
+
+
+<li><strong>Trade.</strong> For each topic, stocks are weighted long or short by six months of news exposure, after stripping out size and industry. The 228 factors are then combined into one portfolio using only past returns.</li>
+</ol>
+
+
+
+<h3 id="h-6-5-and-9-1-lower-pricing-errors-better-pricing-mostly" class="wp-block-heading">6.5% and 9.1% lower pricing errors: better pricing, mostly</h3>
+
+
+
+<p class="wp-block-paragraph">The news-based model had lower pricing errors on the 132 classic factors overall (by 6.5% equal-weighted and 9.1% value-weighted) and won in 8 of 13 classic themes equal-weighted, 6 of 13 value-weighted. Where the classic model won, its edge was usually small, though larger for value-weighted accruals and short-term reversal. On its own news factors, the news model won in 12 of 13 themes.</p>
+
+
+
+<h3 id="h-68-of-momentum-53-of-value-old-factors-new-stories" class="wp-block-heading">68% of momentum, 53% of value: old factors, new stories</h3>
+
+
+
+<p class="wp-block-paragraph">Momentum loaded most heavily, and negatively, on the factors for analyst price-target downgrades and negative earnings/outlook revisions (refit R² 68% of return variation; about 61% in the rolling replication). Value loaded on regular earnings news, positively, and on tech-company earnings news, negatively (refit R² 53% of return variation; about 44% in the rolling replication). Earnings, analyst actions and guidance did most of the explaining.</p>
+
+
+
+<p class="wp-block-paragraph">Going the other way, classic factors explained only 4% to 25% of news-theme return variation on average, equal-weighted (37% for equity issuance and payouts), versus 21% to 59% in the forward direction. These spanning regressions and pricing-error comparisons include fits or calibration over the evaluation period; they are different from the portfolios’ sequential return backtests.</p>
+
+
+
+<h3 id="h-20-8-vs-29-6-monthly-turnover-less-trading" class="wp-block-heading">20.8% vs. 29.6% monthly turnover: less trading</h3>
+
+
+
+<p class="wp-block-paragraph">Monthly portfolio turnover was 20.8% for news versus 29.6% for JKP equal-weighted, and 15.9% versus 26.7% value-weighted.</p>
+
+
+
+<h3 id="h-a-further-9-3-over-120-trading-days-underreaction-rules" class="wp-block-heading">A further 9.3% over 120 trading days: underreaction rules</h3>
+
+
+
+<p class="wp-block-paragraph">In the longer 1996–2025 sample, the estimated earnings-news continuation over 120 trading days was 9.3% of the initial news-day move. Continuation is weaker after 2016: 34 of 227 estimable topics show significant 60-day continuation and 10 show reversal.</p>
+
+
+
+How to Explain This to Clients
+
+
+
+<p class="wp-block-paragraph">When clients ask why value or momentum works, be humble about “the” factors. Classic investing factors use a company’s financial statements and stock price. New research suggests the news about a company carries much of the same information.</p>
+
+
+
+<p class="wp-block-paragraph">The overlap suggests that news exposures may help interpret familiar factor returns. That doesn’t make value and momentum wrong. For another look at AI and news in momentum, see <a href="https://alphaarchitect.com/chatgpt-momentum-investing/" target="_blank" rel="noopener">ChatGPT and momentum investing</a>.</p>
+
+
+
+<p class="wp-block-paragraph">A simple script: “Value and momentum are built from accounting numbers and past prices. Researchers found that news-based factors explained a large share of momentum’s and value’s returns, in one study covering 2016 to 2025, though classic factors explained much less of the news-based ones. It’s another way to interpret what drives those factors’ returns, and a reminder to ask what a manager’s explanation is based on.”</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Bottom line:</strong> In a 2016–2025 backtest, AI-built news factors beat the classic factor zoo before costs and explained much of it. It’s an interesting step, and no reason to swap your strategy.</p>
+
+
+
+The Paper
+
+
+
+<p class="wp-block-paragraph">Antoine Didisheim (University of Melbourne), Bryan Kelly (Yale School of Management, AQR Capital Management and NBER), Mo Pourmohammadi (Yale School of Management) and Hanqing Tian (University of Melbourne), “Factor Zoo Meets the News Library.” Working paper dated November 3, 2026; also available as SSRN working paper 7693359.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Status:</strong> Working paper; not peer-reviewed.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7693359" target="_blank" rel="noopener">Paper (SSRN 7693359)</a> · <a href="https://www.antoinedidisheim.com/assets/Factor-Zoo-Meets-the-News-Library.pdf" target="_blank" rel="noopener">Open PDF</a></p>
+
+
+
+<p class="wp-block-paragraph"><strong>Abstract</strong> (the authors’ words, working paper version):</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">Financial news contains the information behind accounting ratios and price trends, alongside a much broader set of firm developments. To show this, we propose a new AI-based method for constructing interpretable news-based firm characteristics that capture intuitive economic concepts and connect to macroeconomic conditions. Factors built from these characteristics span the traditional factor zoo and expand the efficient frontier, with much of the spanning power concentrated in three of thirteen news themes. Beyond factor construction, we show that accounting for each article’s loadings on multiple topics reveals predominantly market underreaction.</p>
+</blockquote>
+<p><a href="https://alphaarchitect.com/news-factors-vs-132-factor-portfolio-backtest/" target="_blank" rel="noopener">News Beats the Factor Zoo</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/news-factors-vs-132-factor-portfolio-backtest/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
