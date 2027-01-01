@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Finding My Personal Summit · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="dropcap">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>量化投资 · 因子</div>
+    <h1 class="title">Finding My Personal Summit</h1>
+    <div class="byline">
+      <span class="author">韦斯利·格雷</span><span class="dot">◆</span>
+      <span class="src"><a href="https://alphaarchitect.com/finding-my-personal-summit/" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2027-01-01 · 2274 words</span>
+    </div>
+    <div class="body">
+
+<p class="wp-block-paragraph" style="margin-top:0px;margin-bottom:8px"><strong>Editor’s note:</strong> <em>Brian Massaro is part of our ETF Architect team. Since March 2025, he has lost 160 pounds and run his first marathon. If you’re setting goals for 2027, his story is worth a read. Happy New Year!</em></p>
+
+
+
+<p class="has-text-color wp-block-paragraph" style="color:#023049;margin-top:0px;margin-bottom:0px"><strong>Wes</strong></p>
+
+
+
+
+<p class="wp-block-paragraph">On March 10, 2025, I weighed 332.8 pounds.</p>
+
+
+
+<p class="wp-block-paragraph">I’m 5’11” on a good day.</p>
+
+
+
+<p class="wp-block-paragraph">On October 4, 2026, I ran a marathon.</p>
+
+
+
+<p class="wp-block-paragraph">A lot happened between those two dates, and a lot of people deserve credit for it.</p>
+
+
+
+<p class="wp-block-paragraph">I’ve never written anything like this before.</p>
+
+
+
+<p class="wp-block-paragraph">In fact, I’ve spent a long time trying to figure out how to write about something I’m both incredibly proud of and profoundly embarrassed by.</p>
+
+
+
+<p class="wp-block-paragraph">Thankfully, Wes Gray offered to publish this on my behalf, so if this comes across as self-congratulatory, please direct your complaints to him.</p>
+
+
+
+<p class="wp-block-paragraph">Over the last several months, I’ve had a handful of people reach out to me, completely unprompted, to tell me that something I had done had motivated them to make a change in their own lives.</p>
+
+
+
+
+<p class="wp-block-paragraph">I cannot adequately articulate how much that means to me.</p>
+
+
+
+
+<p class="wp-block-paragraph">Especially because, until relatively recently, I would have been the last person on earth you would have wanted to take health or fitness advice from.</p>
+
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-01-brian-massaro-elephant.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+
+A personal summit
+
+
+
+<p class="wp-block-paragraph">When I first started at ETF Architect, Wes sent me an invite to <a href="https://alphaarchitect.com/mftf/" target="_blank" rel="noopener">March for the Fallen 2022</a>. The event page had a blurb about the idea of a personal summit.</p>
+
+
+
+<figure class="aligncenter size-large is-resized has-custom-border" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-02-march-for-the-fallen-physical-requirements.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">For those of you unfamiliar with Wes’s idea of personal summits, I would encourage you to take a few minutes to read his account of running the <a href="https://alphaarchitect.com/how-to-survive-the-leadville-100-trail-run/" target="_blank" rel="noopener">Leadville 100 Trail Run</a>.</p>
+
+
+
+<p class="wp-block-paragraph">Yes, that’s 100 miles.</p>
+
+
+
+<p class="wp-block-paragraph">In the mountains.</p>
+
+
+
+<p class="wp-block-paragraph">On purpose.</p>
+
+
+
+<p class="wp-block-paragraph">One of the interesting things about working here is that, if you spend enough time around people who do things like this, your understanding of what constitutes normal human behavior becomes severely distorted.</p>
+
+
+
+<p class="wp-block-paragraph">You also start to reconsider some of the limitations you’ve placed on yourself.</p>
+
+
+
+<p class="wp-block-paragraph">For most of my life, I had accepted that I was a big guy. Being overweight was something I wanted to change, certainly, but it was also something that had become a fundamental part of how I understood myself.</p>
+
+
+
+<p class="wp-block-paragraph">I don’t think I appreciated at the time just how difficult that second part would be to change.</p>
+
+
+
+3.1 miles
+
+
+
+<p class="wp-block-paragraph">I wish I could tell you the first 50 pounds were the product of some heroic effort. They weren’t. In my case, there was so much room for improvement that relatively small changes made an enormous difference.</p>
+
+
+
+<p class="wp-block-paragraph">In September 2025, I couldn’t run for five consecutive minutes.</p>
+
+
+
+<p class="wp-block-paragraph">On Thanksgiving morning of that year, weighing 281.6 pounds, I completed my first 5K.</p>
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-03-brian-massaro-first-5k.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">There is a personal reason this race will always mean something to me.</p>
+
+
+
+<p class="wp-block-paragraph">Around the time I signed up, I was going through one of the most difficult periods of my life. There was a lot I couldn’t control. Putting one foot in front of the other for 3.1 miles was something I could.</p>
+
+
+
+<p class="wp-block-paragraph">I’ve since run considerably farther and considerably faster. I’m not sure I’ll ever have another race quite like that one.</p>
+
+
+
+<p class="wp-block-paragraph">I had also made the unfortunate discovery that I enjoyed accomplishing something I wasn’t entirely sure I could do.</p>
+
+
+
+<p class="wp-block-paragraph">Naturally, I decided to double the distance.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>How much harder could a 10K possibly be?</strong></p>
+
+
+
+<p class="wp-block-paragraph">Quite a bit harder, as it turns out.</p>
+
+
+
+<p class="wp-block-paragraph">Getting from a 5K to a 10K was a frustrating experience. I was dealing with a handful of nagging injuries from the 5K, and as the excitement of having accomplished something I had spent months working toward began to wear off, so too did my motivation. I was struggling to make meaningful progress and beginning to appreciate just how little I knew about training for an endurance event.</p>
+
+
+
+<p class="wp-block-paragraph">As luck would have it, right around the time I started actively looking for a coach to help me break out of my rut, Wes decided to experiment with offering company-sponsored fitness and wellness coaching.</p>
+
+
+
+<p class="wp-block-paragraph">Two of my colleagues and I were selected to serve as guinea pigs.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Enter Phil.</strong></p>
+
+
+
+<p class="wp-block-paragraph">That’s how I got connected with Phil Pearlman, who was tasked with the unenviable job of helping me figure out what the hell I was doing.</p>
+
+
+
+<p class="wp-block-paragraph">One of the challenges of trying to lose a significant amount of weight while simultaneously training for endurance events is that you have to reconcile two competing objectives.</p>
+
+
+
+<p class="wp-block-paragraph">I wanted to lose weight.</p>
+
+
+
+<p class="wp-block-paragraph">I also wanted to perform.</p>
+
+
+
+<p class="wp-block-paragraph">For the first time in my life, I was having to think seriously about what I needed to eat to make my body capable of doing something physically demanding. That was a significant change in my relationship with food.</p>
+
+
+
+<p class="wp-block-paragraph">I also had some opportunities to learn through empirical observation. For example, at the Brew City 10K in April, I learned a valuable lesson about pacing and the gastrointestinal consequences of drinking Gatorade in the middle of a race.</p>
+
+
+
+<p class="wp-block-paragraph">The less said about that, the better.</p>
+
+
+
+<p class="wp-block-paragraph">I did, however, set a personal record.</p>
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-04-brian-massaro-brew-city-10k.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">On April 8, 2026, I weighed 221.8 pounds. I had officially lost more than 100 pounds.</p>
+
+
+
+<p class="wp-block-paragraph">A few weeks later, I went out for a run and covered 8.54 miles at an average pace of 11:33 per mile. I remember being excited about how good I felt afterward.</p>
+
+
+
+<p class="wp-block-paragraph">Eight months earlier, I couldn’t run for five minutes.</p>
+
+
+
+<p class="wp-block-paragraph">I was beginning to wonder what else I might be capable of.</p>
+
+
+
+A slight scheduling conflict
+
+
+
+<p class="wp-block-paragraph">At some point, I found myself simultaneously training for my first half marathon and a trek through the Peruvian Andes to Machu Picchu with a group of my colleagues.</p>
+
+
+
+<p class="wp-block-paragraph">Again, your definition of normal gets a little distorted working here.</p>
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-05-brian-massaro-selfie.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-06-brian-massaro-peru-group.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">In the process, I managed to do a number on my knee, making an already demanding trek that much harder.</p>
+
+
+
+<p class="wp-block-paragraph">Without so much as a second thought, my colleague and friend Patrick Cleary took my pack and carried it in addition to his own.</p>
+
+
+
+<p class="wp-block-paragraph">I’m not sure Patrick appreciates how much that meant to me.</p>
+
+
+
+<p class="wp-block-paragraph">There’s a part of Wes’s Leadville write-up that I have a much greater appreciation for now.</p>
+
+
+
+<p class="wp-block-paragraph">After spending the better part of a day running 100 miles through the Colorado mountains, Wes needed his crew to physically carry him to the car.</p>
+
+
+
+<p class="wp-block-paragraph">I think it’s easy to look at somebody who has accomplished something extraordinary and attribute it to some extraordinary quality that person possesses. It’s a little harder to appreciate all the people who made it possible.</p>
+
+
+
+<p class="wp-block-paragraph">I got to experience that firsthand. And I got to come home from that trip with a much better understanding of the people I have the privilege of working with every day.</p>
+
+
+
+<figure class="wp-block-pullquote has-text-align-center has-text-color" style="border-top-color:#198dc7;border-top-style:solid;border-top-width:1px;border-bottom-color:#198dc7;border-bottom-style:solid;border-bottom-width:1px;color:#023049;margin-top:40px;margin-bottom:40px;padding-top:28px;padding-right:16px;padding-bottom:28px;padding-left:16px;font-size:28px;line-height:1.35"><blockquote><p>It’s a little harder to appreciate all the people who made it possible.</p></blockquote></figure>
+
+
+
+Moving the goalposts
+
+
+
+<p class="wp-block-paragraph">On August 22, 2026, I lined up for my first half marathon. I weighed 188 pounds.</p>
+
+
+
+<p class="wp-block-paragraph">Almost exactly nine months earlier, I had stood at the starting line of my first 5K weighing nearly 100 pounds more.</p>
+
+
+
+<p class="wp-block-paragraph">Phil had challenged me to rethink what I was capable of that day.</p>
+
+
+
+<p class="wp-block-paragraph">In the days leading up to the race, we had discussed what a reasonable finishing time might look like. I was pretty sure 2 hours and 45 minutes was my limit. Phil suggested I shoot for 2 hours and 40 minutes.</p>
+
+
+
+<p class="wp-block-paragraph">I finished in 2 hours, 30 minutes and 16 seconds.</p>
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-07-brian-massaro-half-marathon-medal.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">I was thrilled. I was also apparently becoming increasingly susceptible to making poor decisions.</p>
+
+
+
+<p class="wp-block-paragraph">I had been registered to run the half marathon at the Milwaukee Lakefront Marathon in October. There were six weeks between the two races.</p>
+
+
+
+<p class="wp-block-paragraph">I switched my registration to the full.</p>
+
+
+
+26.2
+
+
+
+<p class="wp-block-paragraph">There was something interesting about the way I felt going into my first marathon.</p>
+
+
+
+<p class="wp-block-paragraph">Of course I wanted to finish. Badly. I had spent an asinine amount of time thinking about pacing, nutrition, hydration, shoes, the weather, how undertrained I was, and approximately 400 other things, some of which I actually had control over.</p>
+
+
+
+<p class="wp-block-paragraph">But somewhere along the way, I realized that I was going to be okay if I didn’t finish. And I genuinely meant that.</p>
+
+
+
+<p class="wp-block-paragraph">Because I had already done the hard part.</p>
+
+
+
+<p class="wp-block-paragraph">For the first time in my life, I was healthy.</p>
+
+
+
+<p class="wp-block-paragraph">I could have dropped out at mile 20, gotten in the car, gone home and woken up the following morning having accomplished the thing I had originally set out to do.</p>
+
+
+
+<p class="wp-block-paragraph">There was something liberating about that.</p>
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-08-milwaukee-lakefront-marathon-crowd.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">I spent a good portion of the race running with the five-hour pace group before my calves decided they had participated in enough personal development for one afternoon.</p>
+
+
+
+<p class="wp-block-paragraph">On October 4, 2026, I crossed the finish line of the Milwaukee Lakefront Marathon in 5 hours, 22 minutes and 39 seconds. Less than eleven months after running my first 5K.</p>
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-09-brian-massaro-marathon-finish.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">I wish I could tell you that I have some profound observation about what it feels like to finish your first marathon.</p>
+
+
+
+<p class="wp-block-paragraph">I was really, really happy.</p>
+
+
+
+<p class="wp-block-paragraph">And then I got pretty depressed.</p>
+
+
+
+Now what?
+
+
+
+<p class="wp-block-paragraph">For a long time, I had organized much of my life around becoming healthy and getting myself across that finish line.</p>
+
+
+
+<p class="wp-block-paragraph">There was always something to work toward. Another workout. Another milestone. Another distance I had never covered before.</p>
+
+
+
+<p class="wp-block-paragraph">And then it was over. I struggled with that.</p>
+
+
+
+<p class="wp-block-paragraph">Eventually, I arrived at what I believe to be a perfectly reasonable solution.</p>
+
+
+
+<p class="wp-block-paragraph">I signed up for a 50-mile ultramarathon.</p>
+
+
+
+<figure class="aligncenter size-large is-resized has-custom-border" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-10-brian-massaro-ultramarathon-registration-scaled.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">I have absolutely no idea whether I’ll be able to finish it.</p>
+
+
+
+<p class="wp-block-paragraph">And that’s the whole point.</p>
+
+
+
+The other 99% of the time
+
+
+
+<p class="wp-block-paragraph">The problem with telling this story through a series of photographs and race results is that it makes the whole experience look far more exciting than it was.</p>
+
+
+
+<p class="wp-block-paragraph">The overwhelming majority of it was an absolute grind.</p>
+
+
+
+<p class="wp-block-paragraph">There are very few photographs of the thousands of individual decisions that went into losing the weight.</p>
+
+
+
+<p class="wp-block-paragraph">What to eat. How much to eat. Whether to go for a run. Whether to get out of bed. Whether to make a good decision after having just made a bad one.</p>
+
+
+
+<p class="wp-block-paragraph">And then waking up the following morning and doing it all over again.</p>
+
+
+
+<p class="wp-block-paragraph">I will always struggle with those decisions.</p>
+
+
+
+<p class="wp-block-paragraph">I also had help. I stumbled into a community that challenged me to change my life without ever putting me down, and I think it would be disingenuous to write an article about losing this much weight without acknowledging that. I didn’t do this through some superhuman application of willpower.</p>
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-11-sunrise-before-morning-run.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<p class="wp-block-paragraph">Phil and I had a conversation at one point about a concept called interoception, which, in very simple terms, is your ability to perceive what’s going on inside your own body.</p>
+
+
+
+<p class="wp-block-paragraph">I had no frame of reference for what being healthy was supposed to feel like. For the better part of three decades, I had grown accustomed to feeling a certain way. That was my normal.</p>
+
+
+
+<p class="wp-block-paragraph">As I lost weight, improved my diet and became more physically active, my normal began to change. I became increasingly aware of the relationship between the decisions I made and how I felt, both physically and mentally.</p>
+
+
+
+<p class="wp-block-paragraph">And there’s something powerful about discovering how good you’re capable of feeling.</p>
+
+
+
+<p class="wp-block-paragraph">Eventually, the prospect of going back to feeling the way I used to became a far more powerful motivator than the prospect of seeing a smaller number on the scale.</p>
+
+
+
+<p class="wp-block-paragraph">By the time I had lost 160 pounds, the number on the scale had become one of the least interesting things about the whole experience.</p>
+
+
+
+<p class="wp-block-paragraph">I’ve spent a lot of time thinking about that conversation and how my understanding of myself has changed over the last couple of years.</p>
+
+
+
+<p class="wp-block-paragraph">There was a time when going for a run was something I had to convince myself to do because I wanted to lose weight.</p>
+
+
+
+<p class="wp-block-paragraph">These days, when I can’t get out for a run, I feel incomplete.</p>
+
+
+
+<p class="wp-block-paragraph">At some point, without being particularly conscious of when it happened, being a healthy, physically active person became part of my identity.</p>
+
+
+
+<p class="wp-block-paragraph">That’s what I’m most proud of.</p>
+
+
+
+
+
+
+
+A little gratitude
+
+
+
+<p class="wp-block-paragraph">I got extraordinarily lucky.</p>
+
+
+
+<p class="wp-block-paragraph">I took a job that introduced me to a community of people who regularly challenge themselves to do things that most reasonable people would consider ridiculous.</p>
+
+
+
+<p class="wp-block-paragraph">Somewhere along the way, they started challenging me, too.</p>
+
+
+
+<p class="wp-block-paragraph">Wes could have sent me that note about finding a personal summit when I joined the firm and left it at that.</p>
+
+
+
+<p class="wp-block-paragraph">Phil certainly didn’t owe me his time.</p>
+
+
+
+<p class="wp-block-paragraph">My colleagues had their own mountains to climb in Peru.</p>
+
+
+
+<p class="wp-block-paragraph">My wife and best friend, Brooke, lived with all of it, every day, including the parts that never made it into a photograph.</p>
+
+
+
+<p class="wp-block-paragraph">All of these people took an interest in helping me accomplish something that was deeply personal to me.</p>
+
+
+
+<p class="wp-block-paragraph">I’d like to think that one of the more valuable things you can do for another person is to take their ambitions seriously, particularly when they’re having trouble doing so themselves.</p>
+
+
+
+<p class="wp-block-paragraph">I’ve been the beneficiary of an awful lot of that.</p>
+
+
+
+<figure class="aligncenter size-large is-resized" style="margin-top:36px;margin-bottom:36px"><img src="https://alphaarchitect.com/wp-content/uploads/2026/12/massaro-personal-summit-12-brian-massaro-first-marathon-finisher.webp" referrerpolicy="no-referrer" loading="lazy" alt=""></figure>
+
+
+
+<figure class="wp-block-pullquote has-text-align-center has-text-color" style="border-top-color:#198dc7;border-top-style:solid;border-top-width:1px;border-bottom-color:#198dc7;border-bottom-style:solid;border-bottom-width:1px;color:#023049;margin-top:40px;margin-bottom:40px;padding-top:28px;padding-right:16px;padding-bottom:28px;padding-left:16px;font-size:28px;line-height:1.35"><blockquote><p>I’d like to think that one of the more valuable things you can do for another person is to take their ambitions seriously, particularly when they’re having trouble doing so themselves.</p></blockquote></figure>
+
+
+
+<p class="wp-block-paragraph">If you’re reading this and there’s something about your life that you’d like to change, I hope you find some people who will do that for you.</p>
+
+
+
+<p class="wp-block-paragraph">And if you’re fortunate enough to already be surrounded by those people, I hope you’ll consider being one of them for somebody else.</p>
+
+
+
+<p class="has-text-align-center has-text-color wp-block-paragraph" style="color:#023049;margin-top:32px"><em>Brian</em></p>
+<p><a href="https://alphaarchitect.com/finding-my-personal-summit/" target="_blank" rel="noopener">Finding My Personal Summit</a> was originally published at <a href="https://alphaarchitect.com" target="_blank" rel="noopener">Alpha Architect</a>. Please read the Alpha Architect <a href="https://alphaarchitect.com/disclosures" target="_blank" rel="noopener">disclosures</a> at your convenience.</p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://alphaarchitect.com/finding-my-personal-summit/" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
