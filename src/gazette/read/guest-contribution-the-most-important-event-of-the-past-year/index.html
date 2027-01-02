@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-touch-icon" content="/assets/gazette/apple-touch-icon.png">
+<title>Guest Contribution: “The most important event of the past year” · HOWIE GAZETTE</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+:root{
+  --bg:#F5F0E6; --paper:#EFE6CE; --card:#FBF8F0;
+  --ink:#1F1A14; --dim:#544E42; --faint:#6A665E;
+  --rule:#C8C0B0; --rule-soft:#DDD5C2;
+  --accent:#B14427; --accent-dark:#93331B;
+  --accent-wash:rgba(177,68,39,.07); --accent-tint:rgba(177,68,39,.12);
+  --shadow-1:0 1px 3px rgba(87,70,40,.10),0 2px 8px rgba(87,70,40,.08);
+  --shadow-2:0 3px 8px rgba(87,70,40,.13),0 10px 24px rgba(87,70,40,.13);
+  --ease:cubic-bezier(.25,.5,.35,1);
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif SC","SimSun",serif;
+  --display:Georgia,"Playfair Display","Times New Roman",serif;
+}
+html{ background:var(--bg); }
+body{ font-family:var(--serif); color:var(--ink); background:var(--bg);
+  -webkit-font-smoothing:antialiased; line-height:1; }
+.sheet{ max-width:720px; margin:0 auto; padding:28px 20px 64px; }
+
+/* ── 刊头 ─────────────────────────────── */
+.masthead{ text-align:center; padding:18px 0 14px; border-bottom:3px double var(--ink); }
+.masthead .brand{ font-family:var(--display); font-size:30px; letter-spacing:2px;
+  font-weight:700; }
+.masthead .brand em{ color:var(--accent); font-style:normal; }
+.masthead .tagline{ font-family:var(--sans); font-size:10px; letter-spacing:3px;
+  color:var(--faint); text-transform:uppercase; margin-top:6px; }
+
+/* ── 文章头 ───────────────────────────── */
+article{ padding-top:26px; }
+.crumb{ font-family:var(--sans); font-size:10.5px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.crumb .sep{ color:var(--rule); margin:0 8px; }
+h1.title{ font-family:var(--display); font-size:34px; line-height:1.22;
+  font-weight:700; margin-bottom:14px; text-wrap:balance; }
+.byline{ display:flex; align-items:center; gap:10px; font-family:var(--sans);
+  font-size:12.5px; color:var(--dim); padding:12px 0; margin-bottom:24px;
+  border-top:1px solid var(--rule-soft); border-bottom:1px solid var(--rule-soft); }
+.byline .author{ font-weight:700; color:var(--ink); }
+.byline .dot{ color:var(--accent); }
+.byline .src a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.byline .meta{ margin-left:auto; color:var(--faint); font-size:11.5px; }
+
+/* ── 正文 ─────────────────────────────── */
+.body{ font-size:16.5px; line-height:1.85; color:var(--ink); }
+.body p{ margin-bottom:1.15em; text-align:justify; }
+.body h2,.body h3{ font-family:var(--display); line-height:1.3; margin:1.6em 0 .6em;
+  font-weight:700; }
+.body h2{ font-size:23px; border-bottom:1px solid var(--rule-soft); padding-bottom:6px; }
+.body h3{ font-size:19px; }
+.body blockquote{ border-left:3px solid var(--accent); background:var(--accent-wash);
+  padding:12px 18px; margin:1.4em 0; color:var(--dim); font-size:15.5px; }
+.body blockquote p{ margin-bottom:.5em; }
+.body ul,.body ol{ padding-left:1.4em; margin-bottom:1.15em; }
+.body li{ margin-bottom:.4em; }
+.body a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.body img{ max-width:100%; border-radius:6px; margin:1em auto; display:block;
+  border:1px solid var(--rule-soft); }
+.body code,.body pre{ font-family:Menlo,Consolas,monospace; font-size:13.5px; }
+.body pre{ background:#0F172A; color:#E2E8F0; border-radius:8px; padding:14px 16px;
+  overflow-x:auto; margin:1.2em 0; line-height:1.6; white-space:pre-wrap; }
+.body code{ background:var(--paper); padding:1px 5px; border-radius:3px; }
+.body pre code{ background:none; padding:0; }
+.body strong{ font-weight:700; }
+.body hr{ border:none; border-top:1px solid var(--rule); margin:2em auto; width:38%; }
+.body table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:14.5px; }
+.body th,.body td{ border:1px solid var(--rule); padding:8px 10px; text-align:left; }
+.body th{ background:var(--paper); font-family:var(--sans); font-size:13px;
+  letter-spacing:.5px; }
+/* 首字下沉（仅长文） */
+.dropcap .body > p:first-of-type::first-letter{
+  font-family:var(--display); font-size:52px; line-height:.82;
+  float:left; padding:6px 10px 0 0; color:var(--accent); font-weight:700; }
+
+/* ── 文末 ─────────────────────────────── */
+.endplug{ margin-top:40px; padding-top:16px; border-top:3px double var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--sans); font-size:11.5px; color:var(--faint);
+  letter-spacing:1px; }
+.endplug .diamond{ color:var(--accent); }
+.endplug a{ color:var(--accent-dark); text-decoration:none;
+  border-bottom:1px dotted var(--accent); }
+.back{ display:block; text-align:center; margin-top:26px; font-family:var(--sans);
+  font-size:12px; letter-spacing:2px; }
+.back a{ color:var(--faint); text-decoration:none; }
+.back a:hover{ color:var(--accent); }
+
+/* ── Mobile · iPhone (2026-11-11 移动适配) ───────────────
+   390-430px 竖屏：justify 关掉（窄屏大空隙）、表格转横滚、
+   byline 允许换行、标题/刊头缩放、安全区 padding。 */
+html{ -webkit-text-size-adjust:100%; }
+@media (max-width:640px){
+  .sheet{ max-width:100%; padding:16px 16px calc(56px + env(safe-area-inset-bottom)); }
+  .masthead{ padding:14px 0 12px; }
+  .masthead .brand{ font-size:22px; letter-spacing:1.2px; }
+  .masthead .tagline{ font-size:9px; letter-spacing:2px; margin-top:5px; }
+  article{ padding-top:18px; }
+  .crumb{ font-size:9.5px; letter-spacing:1.5px; margin-bottom:10px; }
+  h1.title{ font-size:24px; line-height:1.28; margin-bottom:10px; }
+  .byline{ flex-wrap:wrap; gap:6px 10px; font-size:11.5px; padding:10px 0; margin-bottom:18px; }
+  .byline .meta{ margin-left:0; font-size:10.5px; }
+  .body{ font-size:16px; line-height:1.8; }
+  .body p{ text-align:left; }
+  .body h2{ font-size:20px; }
+  .body h3{ font-size:17px; }
+  .body blockquote{ padding:10px 14px; font-size:14.5px; margin:1.2em 0; }
+  .body table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:13.5px; }
+  .dropcap .body > p:first-of-type::first-letter{ font-size:44px; padding:4px 8px 0 0; }
+  .endplug{ flex-wrap:wrap; justify-content:center; text-align:center; gap:6px 14px;
+    font-size:10.5px; letter-spacing:.5px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="masthead">
+    <div class="brand">HOWIE <em>GAZETTE</em></div>
+    <div class="tagline">Deep Reads · 深度阅读</div>
+  </header>
+  <article class="">
+    <div class="crumb">DEEP READS<span class="sep">◆</span>宏观 · 能源计量</div>
+    <h1 class="title">Guest Contribution: “The most important event of the past year”</h1>
+    <div class="byline">
+      <span class="author">门齐·钦</span><span class="dot">◆</span>
+      <span class="src"><a href="https://econbrowser.com/archives/2027/01/guest-contribution-the-most-important-event-of-the-past-year" target="_blank" rel="noopener">原文出处 ↗</a></span>
+      <span class="meta">2027-01-02 · 948 words</span>
+    </div>
+    <div class="body"><p><em>Today, we present a guest post written by <a href="http://ksghome.harvard.edu/~jfrankel/" target="_blank" rel="noopener">Jeffrey Frankel</a>, Harpel Professor at Harvard’s Kennedy School of Government, and formerly a member of the White House Council of Economic Advisers. A <a href="https://www.project-syndicate.org/commentary/us-midterm-elections-were-the-most-important-event-of-2026-by-jeffrey-frankel-2026-12" target="_blank" rel="noopener">shorter version</a> was published in <a href="https://www.project-syndicate.org/" target="_blank" rel="noopener">Project Syndicate</a>. </em></p>
+
+
+<p><em>December 31</em> — Many events contend for the title of most important of 2026.   Is it the AI boom, or AI bubble — with its hints of doom alongside the prospect of enhanced productivity.  Or is it the Nvidia scandal — where frontier technology has intersected with China-US rivalry and tabloid-worthy sex.  Perhaps it is the record temperature for the year.  Or the rise of right-wing political parties in Europe — as if the Nazis have been forgotten with the passage of those who fought in WW II.  Or Donald Trump’s launching of three utterly unnecessary new wars (in Venezuela, Iran, and Cuba)  — which came as a surprise for those who had been foolish enough to<a href="https://www.jeffrey-frankel.com/2025/06/26/did-you-believe-trump-would-not-enter-wars-in-mideast/" target="_blank" rel="noopener"> believe</a> candidate Trump’s promise to foreswear military adventures abroad,</p>
+<ol>
+<li><strong>The over-riding significance of the midterms</strong></li>
+</ol>
+<p>The mid-term US elections were arguably the most important event.  It is not just that the Democrats swept the field, demonstrating belatedly that there was after all a limit to how bizarre the president could get before the electorate would eventually turn against him.  It was also the unexpected acceptance by Trump and his supporters of the voters’ verdict.   In advance, it had seemed that, whatever the outcome of the November election, the MAGA people would claim that the results had been rigged.  MAGA enthusiasts would disrupt polling places on election day, Trump and his congressional picks would refuse to concede defeat, and their efforts to challenge the results would cast a dark shadow on the aftermath.  But none of that happened, probably because the margin of victory was so overwhelming.</p>
+<p>Why should the US election be deemed more important than AI, climate change, instability in the middle East, or other major developments?  The answer is that without such principles as the rule of law and the rule of reason, it would not be possible to meet such challenges.  The US Constitution embodies these principles, and Trump has taken a sledgehammer to the constitution.</p>
+<ol start="2">
+<li><strong>A 12-millenium perspective</strong></li>
+</ol>
+<p>Even for the enthusiasts who believe that AI will turn out to be more important than earlier phases of industrial revolution — the steam engine, electricity, IT —  in the perspective of millennia, it is all part of the same crescendo of progress.  The discovery of agriculture, eleven or twelve millennia ago, allowed the human species to expand beyond small tribes of hunter-gatherers. Since then, the most important development has been the last two centuries’ culmination of human progress — scientific, technological, medical, economic, political, and philosophical.</p>
+<p>The Enlightenment that began some 340 years ago might have run off the rails when its abstract principles came into contact with the real world.   But the 1789 experiment of the US Constitution turned out a resounding success in its first 230 years. It showed that the abstract principles could be implemented in practical ways.   To be sure, the world has made some wrong turns since then.  The French and Russian revolutions, for example, had results less felicitous than the one in America.   But the victory of the Allies over the Axis powers in 1945 and the multilateral establishment of postwar institutions led directly to what has been the only 70-year period of global peace and prosperity in history,  The peaceful end of the cold war in 1991 and the spread of technology and wealth to parts of the world previously regarded as “underdeveloped” confirmed that the revolutions that had made them possible need not be confined to Europe and European-settled parts of the world.</p>
+<ol start="3">
+<li><strong>The fork in the road</strong></li>
+</ol>
+<p>Trump’s presidency was a throughgoing attack on all that, an attack on such fundamental principles as evidence-based analysis and the proposition that no man is above the law.   His inexplicable election to a second term in 2020, in particular, called into doubt fundamental assumptions. In this, it reminds me of counterintuitive epistemological ruptures like non-Euclidean geometry, Einsteinian relativity, the Heisenberg uncertainty principle], or chaos theory.</p>
+<p>The MAGA movement had appeared as a possible turning point in world politics,     the point of the spear of populist excess that includes also the growth of right-wing parties in France, Germany, Italy, and Spain , and the backtracking on democracy in the global South.  Not just politics, but the rejection of what had been consensus belief in science, for example, on the value of life-saving vaccines, medical research, and the scientific basis of global climate change.  It demonstrated that there was nothing inevitable about human progress.</p>
+<p>Of course, it is a sad comment on how bad things had gotten that we have to cheer as a positive development when people let themselves be guided by the rule of reason.  And Trump behavior in other respects since the election has continued as bad as ever, treating government as if its overriding purpose were the triumph of his own personal greatness. Indeed, it has departed from anything that could be explained by the man’s selfishness, dishonesty, or political cunning alone.  Many actions, like his exhortation to the electorate before November to vote as if his name were on the ballot or his futile attempt December 17 to veto legislation seeking release of remaining documents regarding Jeffrey Epstein, can only be explained by the hypothesis that the man has taken leave <a href="https://www.project-syndicate.org/commentary/only-mental-derangment-explains-trump-behavior-by-jeffrey-frankel-2026-02" target="_blank" rel="noopener">of his</a> <a href="https://www.jeffrey-frankel.com/2026/02/06/caligula-reincarnated/" target="_blank" rel="noopener">senses</a>.</p>
+<p>So, I judge the event of the year to be this:  finally, after ten years, the biological rejection by the American body politic of the alien poison.</p>
+
+<p><em>This post written by <strong>Jeffrey Frankel</strong>.</em></p>
+</div>
+  </article>
+  <div class="endplug">
+    <span>◆ HOWIE GAZETTE · DEEP READS</span>
+    <span><a href="https://econbrowser.com/archives/2027/01/guest-contribution-the-most-important-event-of-the-past-year" target="_blank" rel="noopener">Read original ↗</a></span>
+  </div>
+  <div class="back"><a href="/gazette/">← 返回 GAZETTE</a></div>
+</div>
+</body>
+</html>
